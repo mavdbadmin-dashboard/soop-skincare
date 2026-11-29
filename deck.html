@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOOP 숲 — Brand Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #2D4A3E;
+    --cream: #F2EDE4;
+    --moss: #7A8C6E;
+    --light-moss: #A8BA9A;
+    --dark-green: #1a2e26;
+    --gold: #C9A96E;
+    --white: #FFFFFF;
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: var(--dark-green);
+    font-family: 'Work Sans', sans-serif;
+  }
+
+  /* ── Slide Container ── */
+  .deck {
+    position: relative;
+    width: 100vw; height: 100vh;
+    overflow: hidden;
+  }
+
+  .slide {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    transform: translateX(60px);
+    padding: 60px;
+  }
+  .slide.active {
+    opacity: 1; pointer-events: all;
+    transform: translateX(0);
+  }
+  .slide.prev {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+
+  /* ── Navigation ── */
+  .nav-btn {
+    position: fixed; top: 50%; z-index: 100;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: white; font-size: 20px;
+    width: 48px; height: 48px;
+    border-radius: 50%; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.18); }
+  .nav-btn.prev-btn { left: 24px; }
+  .nav-btn.next-btn { right: 24px; }
+
+  .slide-counter {
+    position: fixed; bottom: 28px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; gap: 8px; z-index: 100;
+  }
+  .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    cursor: pointer; transition: all 0.3s;
+  }
+  .dot.active {
+    background: var(--gold);
+    width: 24px; border-radius: 4px;
+  }
+
+  .slide-label {
+    position: fixed; top: 28px; right: 36px;
+    font-family: 'Work Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.4); text-transform: uppercase;
+    z-index: 100;
+  }
+
+  /* ── Typography Helpers ── */
+  .eyebrow {
+    font-family: 'Work Sans', sans-serif;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+  }
+  h1.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(64px, 9vw, 120px);
+    line-height: 0.95;
+    color: var(--cream);
+    font-weight: 700;
+  }
+  h2.slide-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 60px);
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  h3.card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; color: var(--cream);
+    margin-bottom: 8px;
+  }
+  p.body-text {
+    font-size: 16px; line-height: 1.75;
+    color: rgba(242,237,228,0.75);
+    max-width: 640px;
+  }
+  p.lead {
+    font-size: 20px; line-height: 1.65;
+    color: rgba(242,237,228,0.85);
+    max-width: 700px;
+  }
+
+  /* ── Grid helpers ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; width: 100%; max-width: 1100px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; width: 100%; max-width: 1100px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; width: 100%; max-width: 1100px; }
+
+  /* ── Cards ── */
+  .card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px; padding: 28px;
+    backdrop-filter: blur(12px);
+  }
+  .card-sm {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 20px;
+    backdrop-filter: blur(12px);
+  }
+
+  /* ── Slide BGs ── */
+  .bg-forest {
+    background: radial-gradient(ellipse at 30% 60%, #1a3328 0%, #0d1f19 100%);
+  }
+  .bg-cream-dark {
+    background: radial-gradient(ellipse at 70% 30%, #2a3f33 0%, #111e18 100%);
+  }
+  .bg-moss {
+    background: radial-gradient(ellipse at 50% 50%, #3a5244 0%, #182920 100%);
+  }
+  .bg-dark {
+    background: radial-gradient(ellipse at 20% 80%, #121f1a 0%, #0a1510 100%);
+  }
+
+  /* ══════════════════════════════════════
+     CSS PRODUCT MOCKUPS
+  ══════════════════════════════════════ */
+  .product-bottle {
+    position: relative;
+    width: 70px; height: 140px;
+    background: linear-gradient(135deg, #3a5a4a 0%, #2D4A3E 40%, #1a3028 100%);
+    border-radius: 8px 8px 12px 12px;
+    box-shadow: 4px 8px 24px rgba(0,0,0,0.5), inset 2px 0 6px rgba(255,255,255,0.08);
+    margin: 0 auto;
+  }
+  .product-bottle::before {
+    content: '';
+    position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+    width: 22px; height: 22px;
+    background: linear-gradient(to bottom, #4a7a60, #2D4A3E);
+    border-radius: 4px 4px 0 0;
+  }
+  .product-bottle::after {
+    content: '';
+    position: absolute; top: 20%; left: 10%; right: 10%;
+    height: 55%;
+    background: rgba(255,255,255,0.06);
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .product-bottle .label-text {
+    position: absolute; bottom: 20px; left: 0; right: 0;
+    text-align: center; font-size: 7px; letter-spacing: 0.08em;
+    color: rgba(242,237,228,0.7); text-transform: uppercase;
+  }
+
+  .product-jar {
+    position: relative;
+    width: 100px; height: 70px;
+    background: linear-gradient(145deg, #4a6a58 0%, #2D4A3E 50%, #1e3630 100%);
+    border-radius: 8px 8px 50% 50% / 8px 8px 20px 20px;
+    box-shadow: 4px 8px 24px rgba(0,0,0,0.5), inset 2px 0 6px rgba(255,255,255,0.08);
+    margin: 0 auto;
+  }
+  .product-jar .jar-lid {
+    position: absolute; top: -12px; left: 5px; right: 5px;
+    height: 18px;
+    background: linear-gradient(to bottom, #5a7a68, #2D4A3E);
+    border-radius: 6px 6px 0 0;
+  }
+
+  .product-tube {
+    position: relative;
+    width: 50px; height: 130px;
+    background: linear-gradient(135deg, #8aaa78 0%, #7A8C6E 50%, #5a6e52 100%);
+    border-radius: 8px 8px 20px 20px;
+    box-shadow: 4px 8px 20px rgba(0,0,0,0.4), inset 2px 0 6px rgba(255,255,255,0.1);
+    margin: 0 auto;
+  }
+  .product-tube::before {
+    content: '';
+    position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+    width: 16px; height: 14px;
+    background: linear-gradient(to bottom, #2D4A3E, #1a3028);
+    border-radius: 3px 3px 0 0;
+  }
+  .product-tube::after {
+    content: '';
+    position: absolute; bottom: 0; left: 10%; right: 10%;
+    height: 20px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 0 0 15px 15px;
+  }
+
+  .product-dropper {
+    position: relative;
+    width: 50px; height: 150px;
+    background: linear-gradient(145deg, rgba(45,74,62,0.5) 0%, rgba(26,48,40,0.8) 100%);
+    border-radius: 8px 8px 16px 16px;
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 4px 10px 30px rgba(0,0,0,0.6), inset 2px 0 8px rgba(255,255,255,0.05);
+    backdrop-filter: blur(4px);
+    margin: 0 auto;
+  }
+  .product-dropper::before {
+    content: '';
+    position: absolute; top: -24px; left: 50%; transform: translateX(-50%);
+    width: 14px; height: 28px;
+    background: linear-gradient(to bottom, #7A8C6E, #2D4A3E);
+    border-radius: 20px 20px 0 0;
+  }
+
+  .product-pump {
+    position: relative;
+    width: 68px; height: 160px;
+    background: linear-gradient(145deg, #3a5a4a 0%, #2D4A3E 100%);
+    border-radius: 10px 10px 14px 14px;
+    box-shadow: 6px 12px 30px rgba(0,0,0,0.6), inset 3px 0 8px rgba(255,255,255,0.07);
+    margin: 0 auto;
+  }
+  .product-pump::before {
+    content: '';
+    position: absolute; top: -30px; left: 50%; transform: translateX(-50%);
+    width: 10px; height: 34px;
+    background: linear-gradient(to bottom, #7A8C6E, #2D4A3E);
+    border-radius: 5px 5px 0 0;
+  }
+  .product-pump::after {
+    content: '';
+    position: absolute; top: -32px; left: 50%; transform: translateX(-50%) rotate(-90deg);
+    width: 22px; height: 10px;
+    background: #7A8C6E;
+    border-radius: 5px;
+  }
+
+  .product-sachet {
+    position: relative;
+    width: 90px; height: 115px;
+    background: linear-gradient(145deg, #4a6a58 0%, #2D4A3E 100%);
+    border-radius: 10px;
+    box-shadow: 4px 8px 20px rgba(0,0,0,0.5), inset 2px 0 6px rgba(255,255,255,0.07);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+  .product-sachet::before {
+    content: '';
+    position: absolute; inset: 6px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+  }
+
+  /* Floating hero bottles */
+  .hero-products {
+    display: flex; align-items: flex-end;
+    gap: 20px; padding: 20px;
+  }
+  .float-anim { animation: floatUpDown 4s ease-in-out infinite; }
+  .float-anim:nth-child(2) { animation-delay: 0.8s; }
+  .float-anim:nth-child(3) { animation-delay: 1.6s; }
+  @keyframes floatUpDown {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+
+  /* ── Slide 1: Cover ── */
+  #s1 {
+    background: radial-gradient(ellipse at 20% 50%, #1f3d2f 0%, #0e1e17 70%, #080f0c 100%);
+    text-align: center;
+  }
+  #s1 .korean {
+    font-size: clamp(80px, 12vw, 160px);
+    color: rgba(242,237,228,0.06);
+    font-family: 'Playfair Display', serif;
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap; pointer-events: none;
+  }
+  #s1 .tagline {
+    font-size: 15px; letter-spacing: 0.2em;
+    color: rgba(242,237,228,0.55); margin-top: 20px;
+    text-transform: uppercase;
+  }
+  #s1 .bar {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    margin: 24px auto;
+  }
+
+  /* ── Slide 2: Brand Story ── */
+  #s2 { background: radial-gradient(ellipse at 80% 20%, #263d31 0%, #101a14 100%); }
+  #s2 .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 120px; line-height: 0.5;
+    color: rgba(201,169,110,0.2);
+  }
+
+  /* ── Numbers / Stats ── */
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px; font-weight: 700;
+    color: var(--gold); line-height: 1;
+  }
+  .stat-label {
+    font-size: 12px; letter-spacing: 0.15em;
+    color: rgba(242,237,228,0.5);
+    text-transform: uppercase; margin-top: 6px;
+  }
+
+  /* ── Ingredient Badge ── */
+  .ingredient-badge {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 20px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+  }
+  .ingredient-icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+
+  /* ── Product Grid Mockup ── */
+  .product-showcase {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 24px; width: 100%; max-width: 900px;
+    align-items: end;
+  }
+  .product-card {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 12px;
+    padding: 20px 12px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+  }
+  .product-card .product-name {
+    font-size: 10px; letter-spacing: 0.1em;
+    color: rgba(242,237,228,0.6); text-align: center;
+    text-transform: uppercase;
+  }
+
+  /* ── GTM Timeline ── */
+  .timeline {
+    display: flex; flex-direction: column; gap: 0;
+    width: 100%; max-width: 700px;
+  }
+  .timeline-item {
+    display: flex; align-items: flex-start; gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .timeline-item:last-child { border-bottom: none; }
+  .timeline-dot {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--green); border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 13px; font-weight: 600;
+    color: var(--gold); font-family: 'Playfair Display', serif;
+  }
+
+  /* ── Finance Chart ── */
+  .bar-chart {
+    display: flex; align-items: flex-end;
+    gap: 24px; height: 240px;
+    padding: 0 20px;
+  }
+  .bar-col {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 10px; flex: 1;
+  }
+  .bar-fill {
+    width: 100%; border-radius: 8px 8px 0 0;
+    background: linear-gradient(to top, var(--green), var(--moss), var(--light-moss));
+    transition: height 1s ease;
+    min-height: 20px;
+  }
+  .bar-label {
+    font-size: 11px; color: rgba(242,237,228,0.5);
+    letter-spacing: 0.08em;
+  }
+  .bar-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; color: var(--gold);
+  }
+
+  /* ── Manufacturing ── */
+  .mfg-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px; padding: 32px;
+    position: relative; overflow: hidden;
+  }
+  .mfg-card::before {
+    content: '';
+    position: absolute; top: -40px; right: -40px;
+    width: 120px; height: 120px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,169,110,0.1) 0%, transparent 70%);
+  }
+
+  /* ── Team / Contact ── */
+  .closing-bg {
+    background: radial-gradient(ellipse at 50% 50%, #1f3d2f 0%, #0a1510 100%);
+  }
+
+  /* ── Shimmer line ── */
+  .shimmer-line {
+    width: 80px; height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 20px auto;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(201,169,110,0.15);
+    border: 1px solid rgba(201,169,110,0.3);
+    border-radius: 20px;
+    font-size: 11px; letter-spacing: 0.1em;
+    color: var(--gold); text-transform: uppercase;
+    margin: 4px;
+  }
+
+  .accent-line {
+    width: 40px; height: 2px;
+    background: var(--gold);
+    margin: 16px 0;
+  }
+
+  /* Scroll hint */
+  .scroll-hint {
+    position: fixed; bottom: 60px; right: 36px;
+    font-size: 10px; letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.3); text-transform: uppercase;
+    writing-mode: vertical-rl;
+    z-index: 100;
+  }
+
+  /* Logo mark */
+  .logo-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px; letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(242,237,228,0.9);
+  }
+  .logo-mark span { color: var(--gold); }
+
+  .full-width { max-width: 1100px; width: 100%; }
+
+  /* Channel icon */
+  .channel-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 12px;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="deck">
+
+  <!-- NAV -->
+  <button class="nav-btn prev-btn" onclick="changeSlide(-1)">←</button>
+  <button class="nav-btn next-btn" onclick="changeSlide(1)">→</button>
+  <div class="slide-label" id="slide-label">01 / 22</div>
+  <div class="slide-counter" id="dots"></div>
+  <div class="scroll-hint">Scroll or Arrow Keys</div>
+
+  <!-- ══════════════ SLIDE 1: COVER ══════════════ -->
+  <section class="slide active" id="s1">
+    <div class="korean">숲</div>
+    <div class="eyebrow">Brand Presentation · 2026</div>
+    <h1 class="hero-title">SOOP</h1>
+    <div class="shimmer-line"></div>
+    <p class="tagline">From the Korean Forest to Your Skin</p>
+    <div class="bar"></div>
+    <div class="hero-products">
+      <div class="float-anim">
+        <div class="product-bottle"><div class="label-text">SOOP</div></div>
+      </div>
+      <div class="float-anim" style="transform:scale(1.15)">
+        <div class="product-pump"><div class="label-text">SOOP</div></div>
+      </div>
+      <div class="float-anim">
+        <div class="product-dropper"></div>
+      </div>
+    </div>
+    <div class="logo-mark" style="margin-top:32px;">SOOP <span>숲</span></div>
+  </section>
+
+  <!-- ══════════════ SLIDE 2: BRAND STORY ══════════════ -->
+  <section class="slide" id="s2">
+    <div style="max-width:900px; width:100%;">
+      <div class="eyebrow">Our Story</div>
+      <div class="quote-mark">"</div>
+      <h2 class="slide-title" style="max-width:700px;">
+        Born from Korea's ancient forests, formulated for modern skin.
+      </h2>
+      <div class="accent-line"></div>
+      <p class="lead">
+        SOOP — meaning <em>"forest"</em> in Korean — is a premium skincare brand rooted in the
+        botanical wisdom of Korea's untouched wilderness. We harness centuries-old herbal traditions,
+        fused with cutting-edge Korean cosmetic science, to create formulas that genuinely transform skin.
+      </p>
+      <div style="display:flex; gap:40px; margin-top:48px;">
+        <div>
+          <div class="stat-number">11</div>
+          <div class="stat-label">Hero Products</div>
+        </div>
+        <div>
+          <div class="stat-number">5</div>
+          <div class="stat-label">Core Botanicals</div>
+        </div>
+        <div>
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Clean Formulas</div>
+        </div>
+        <div>
+          <div class="stat-number">K-OEM</div>
+          <div class="stat-label">Manufacturing</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 3: PHILOSOPHY ══════════════ -->
+  <section class="slide bg-forest">
+    <div style="max-width:960px; width:100%;">
+      <div class="eyebrow">Our Philosophy</div>
+      <h2 class="slide-title">The Forest Principle</h2>
+      <div class="grid-3" style="margin-top:40px;">
+        <div class="card">
+          <div style="font-size:36px; margin-bottom:16px;">🌿</div>
+          <h3 class="card-title">Forest-First</h3>
+          <p style="font-size:14px; color:rgba(242,237,228,0.65); line-height:1.7;">
+            Every ingredient traces back to Korean forests and botanical heritage — from mountain ginseng valleys to coastal green tea terraces.
+          </p>
+        </div>
+        <div class="card">
+          <div style="font-size:36px; margin-bottom:16px;">🔬</div>
+          <h3 class="card-title">Science-Backed</h3>
+          <p style="font-size:14px; color:rgba(242,237,228,0.65); line-height:1.7;">
+            Korean cosmetic science leads the world. We partner with Cosmax and Kolmar — the labs behind global K-beauty giants — for clinical efficacy.
+          </p>
+        </div>
+        <div class="card">
+          <div style="font-size:36px; margin-bottom:16px;">♻️</div>
+          <h3 class="card-title">Sustainably Made</h3>
+          <p style="font-size:14px; color:rgba(242,237,228,0.65); line-height:1.7;">
+            FSC-certified packaging, cruelty-free across all suppliers, and a commitment to carbon-neutral shipping by 2027.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 4: THE BRAND WORLD ══════════════ -->
+  <section class="slide bg-dark">
+    <div style="max-width:960px; width:100%; text-align:center;">
+      <div class="eyebrow">Brand Identity</div>
+      <h2 class="slide-title">A World Built from the Forest</h2>
+      <div class="shimmer-line"></div>
+      <div style="display:flex; gap:32px; justify-content:center; flex-wrap:wrap; margin-top:40px;">
+        <div style="text-align:left; min-width:200px;">
+          <div class="stat-label" style="margin-bottom:12px;">Color Palette</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="width:28px;height:28px;border-radius:6px;background:#2D4A3E;"></div>
+              <span style="font-size:13px;color:rgba(242,237,228,0.7);">Deep Forest Green</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="width:28px;height:28px;border-radius:6px;background:#F2EDE4;"></div>
+              <span style="font-size:13px;color:rgba(242,237,228,0.7);">Birch Cream</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="width:28px;height:28px;border-radius:6px;background:#7A8C6E;"></div>
+              <span style="font-size:13px;color:rgba(242,237,228,0.7);">Moss Stone</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="width:28px;height:28px;border-radius:6px;background:#C9A96E;"></div>
+              <span style="font-size:13px;color:rgba(242,237,228,0.7);">Gold Accent</span>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:left; min-width:200px;">
+          <div class="stat-label" style="margin-bottom:12px;">Typography</div>
+          <div style="margin-bottom:12px;">
+            <div style="font-family:'Playfair Display',serif; font-size:28px; color:var(--cream);">Playfair Display</div>
+            <div style="font-size:11px;color:rgba(242,237,228,0.4); letter-spacing:0.1em;">HEADINGS · EDITORIAL</div>
+          </div>
+          <div>
+            <div style="font-family:'Work Sans',sans-serif; font-size:20px; color:var(--cream); font-weight:300;">Work Sans</div>
+            <div style="font-size:11px;color:rgba(242,237,228,0.4); letter-spacing:0.1em;">BODY · UI · LABELS</div>
+          </div>
+        </div>
+        <div style="text-align:left; min-width:200px;">
+          <div class="stat-label" style="margin-bottom:12px;">Brand Tags</div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; max-width:200px;">
+            <span class="tag">Forest Botanicals</span>
+            <span class="tag">K-Beauty Science</span>
+            <span class="tag">Sustainable</span>
+            <span class="tag">Cruelty-Free</span>
+            <span class="tag">Premium</span>
+            <span class="tag">Minimal</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 5: HERO INGREDIENTS ══════════════ -->
+  <section class="slide bg-cream-dark">
+    <div style="max-width:960px; width:100%;">
+      <div class="eyebrow">Key Ingredients</div>
+      <h2 class="slide-title">The Forest's Gift to Skin</h2>
+      <div style="display:flex; flex-direction:column; gap:12px; margin-top:36px;">
+        <div class="ingredient-badge">
+          <div class="ingredient-icon" style="background:rgba(122,140,110,0.2);">🌿</div>
+          <div>
+            <div style="font-size:14px;font-weight:500;color:var(--cream);margin-bottom:4px;">Centella Asiatica (Cica)</div>
+            <div style="font-size:13px;color:rgba(242,237,228,0.6);">Revered in Korean medicine for 2,000 years — repairs the skin barrier, calms inflammation, accelerates healing.</div>
+          </div>
+        </div>
+        <div class="ingredient-badge">
+          <div class="ingredient-icon" style="background:rgba(201,169,110,0.15);">🌾</div>
+          <div>
+            <div style="font-size:14px;font-weight:500;color:var(--cream);margin-bottom:4px;">Fermented Rice (Sakemoto)</div>
+            <div style="font-size:13px;color:rgba(242,237,228,0.6);">Ancient geisha secret — fermentation unlocks bioavailable amino acids and enzymes for luminous, even-toned skin.</div>
+          </div>
+        </div>
+        <div class="ingredient-badge">
+          <div class="ingredient-icon" style="background:rgba(45,74,62,0.4);">🍵</div>
+          <div>
+            <div style="font-size:14px;font-weight:500;color:var(--cream);margin-bottom:4px;">Korean Green Tea (Camellia sinensis)</div>
+            <div style="font-size:13px;color:rgba(242,237,228,0.6);">Harvested from Boseong tea fields — potent antioxidant EGCG fights free radicals and photo-aging.</div>
+          </div>
+        </div>
+        <div class="ingredient-badge">
+          <div class="ingredient-icon" style="background:rgba(255,255,255,0.06);">🐌</div>
+          <div>
+            <div style="font-size:14px;font-weight:500;color:var(--cream);margin-bottom:4px;">Snail Mucin Filtrate</div>
+            <div style="font-size:13px;color:rgba(242,237,228,0.6);">K-beauty's most beloved actives — glycoproteins and hyaluronic acid for unparalleled moisture retention and scar fading.</div>
+          </div>
+        </div>
+        <div class="ingredient-badge">
+          <div class="ingredient-icon" style="background:rgba(122,140,110,0.15);">✨</div>
+          <div>
+            <div style="font-size:14px;font-weight:500;color:var(--cream);margin-bottom:4px;">Niacinamide (Vitamin B3)</div>
+            <div style="font-size:13px;color:rgba(242,237,228,0.6);">Science's gift — minimizes pores, fades hyperpigmentation, and strengthens the moisture barrier.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 6: PRODUCT LINE OVERVIEW ══════════════ -->
+  <section class="slide bg-dark">
+    <div style="max-width:1050px; width:100%; text-align:center;">
+      <div class="eyebrow">The Collection</div>
+      <h2 class="slide-title">11 Products. One Ritual.</h2>
+      <div class="product-showcase" style="margin-top:40px;">
+        <div class="product-card">
+          <div class="product-bottle" style="height:110px; width:55px;"><div class="label-text">SOOP</div></div>
+          <div class="product-name">Forest Cleanser</div>
+        </div>
+        <div class="product-card">
+          <div class="product-jar"><div class="jar-lid"></div></div>
+          <div class="product-name">Birch Balm</div>
+        </div>
+        <div class="product-card">
+          <div class="product-dropper" style="height:120px;"></div>
+          <div class="product-name">Forest Essence</div>
+        </div>
+        <div class="product-card">
+          <div class="product-bottle" style="width:60px;height:120px;"><div class="label-text">SOOP</div></div>
+          <div class="product-name">Dew Toner</div>
+        </div>
+        <div class="product-card">
+          <div class="product-dropper" style="height:140px; width:46px;"></div>
+          <div class="product-name">Hydration Serum</div>
+        </div>
+        <div class="product-card">
+          <div class="product-dropper" style="height:140px; width:46px; background:linear-gradient(145deg, rgba(100,74,62,0.5) 0%, rgba(60,38,30,0.8) 100%);"></div>
+          <div class="product-name">Peptide Serum</div>
+        </div>
+        <div class="product-card">
+          <div class="product-pump"></div>
+          <div class="product-name">Forest Moisturizer</div>
+        </div>
+        <div class="product-card">
+          <div class="product-tube" style="height:100px; width:44px;"></div>
+          <div class="product-name">Eye Cream</div>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:center; gap:20px; margin-top:24px;">
+        <div class="product-card" style="flex-direction:row; gap:14px; align-items:center; padding:14px 20px;">
+          <div class="product-tube" style="height:90px; width:42px; background:linear-gradient(135deg,#8aaa78,#5a7a4e);"></div>
+          <div class="product-name">Forest Sunscreen SPF50</div>
+        </div>
+        <div class="product-card" style="flex-direction:row; gap:14px; align-items:center; padding:14px 20px;">
+          <div class="product-jar" style="width:88px; height:65px;"><div class="jar-lid"></div></div>
+          <div class="product-name">Night Sleeping Mask</div>
+        </div>
+        <div class="product-card" style="flex-direction:row; gap:14px; align-items:center; padding:14px 20px;">
+          <div class="product-sachet"></div>
+          <div class="product-name">Forest Sheet Masks (5-pk)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 7: CLEANSER DETAIL ══════════════ -->
+  <section class="slide bg-forest">
+    <div class="grid-2" style="max-width:1000px;">
+      <div>
+        <div class="eyebrow">Product No. 01</div>
+        <h2 class="slide-title">Forest<br>Cleansing Foam</h2>
+        <div class="accent-line"></div>
+        <p class="body-text" style="margin-bottom:24px;">
+          A gentle foaming cleanser built on a base of fermented green tea water and centella leaf extract. Removes impurities without stripping — pH-balanced at 5.5 to respect the natural acid mantle.
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <span class="tag">pH 5.5</span>
+          <span class="tag">Sulfate-Free</span>
+          <span class="tag">Centella</span>
+          <span class="tag">Green Tea</span>
+        </div>
+        <div style="margin-top:28px; display:flex; gap:32px;">
+          <div><div class="stat-number" style="font-size:36px;">150ml</div><div class="stat-label">Size</div></div>
+          <div><div class="stat-number" style="font-size:36px;">$28</div><div class="stat-label">Retail</div></div>
+          <div><div class="stat-number" style="font-size:36px;">$6.80</div><div class="stat-label">COGS</div></div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:center;">
+        <div style="transform:scale(2.2); transform-origin:center;">
+          <div class="product-tube float-anim" style="height:160px; width:60px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 8: SERUMS DETAIL ══════════════ -->
+  <section class="slide bg-dark">
+    <div style="max-width:960px; width:100%;">
+      <div class="eyebrow">Products No. 05 & 06</div>
+      <h2 class="slide-title">The Serum Duo</h2>
+      <div class="grid-2" style="margin-top:36px;">
+        <div class="card">
+          <div style="display:flex; align-items:center; gap:20px; margin-bottom:20px;">
+            <div style="transform:scale(1.5); transform-origin:left center; margin-left:20px; margin-right:30px;">
+              <div class="product-dropper" style="height:100px; width:40px;"></div>
+            </div>
+            <div>
+              <div class="eyebrow" style="margin-bottom:4px;">Forest Dew</div>
+              <h3 class="card-title">Hydration Serum</h3>
+            </div>
+          </div>
+          <p style="font-size:13px; color:rgba(242,237,228,0.65); line-height:1.7; margin-bottom:16px;">
+            Triple hyaluronic acid complex + snail mucin + fermented rice extract. 72-hour moisture lock tested clinically in Seoul.
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <span class="tag">HA Complex</span><span class="tag">Snail Mucin</span><span class="tag">$42</span>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex; align-items:center; gap:20px; margin-bottom:20px;">
+            <div style="transform:scale(1.5); transform-origin:left center; margin-left:20px; margin-right:30px;">
+              <div class="product-dropper" style="height:100px; width:40px; background:linear-gradient(145deg, rgba(100,74,62,0.5) 0%, rgba(60,38,30,0.8) 100%);"></div>
+            </div>
+            <div>
+              <div class="eyebrow" style="margin-bottom:4px;">Forest Renew</div>
+              <h3 class="card-title">Peptide Serum</h3>
+            </div>
+          </div>
+          <p style="font-size:13px; color:rgba(242,237,228,0.65); line-height:1.7; margin-bottom:16px;">
+            5-peptide blend (Argireline, Matrixyl 3000, Copper Peptides) + niacinamide. Anti-aging, firming, pore-minimizing formula.
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <span class="tag">5 Peptides</span><span class="tag">Niacinamide</span><span class="tag">$54</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 9: MOISTURIZER + EYE ══════════════ -->
+  <section class="slide bg-moss">
+    <div class="grid-2" style="max-width:1000px;">
+      <div>
+        <div class="eyebrow">Products No. 07 & 08</div>
+        <h2 class="slide-title">Barrier Lock<br>Moisturizer & Eye Cream</h2>
+        <div class="accent-line"></div>
+        <p class="body-text" style="margin-bottom:20px;">
+          A rich, non-greasy moisturizer powered by ceramides, bakuchiol (natural retinol alternative), and birch water. Pairs with our caffeine-peptide eye cream for complete under-eye repair.
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:28px;">
+          <span class="tag">Ceramides</span><span class="tag">Bakuchiol</span><span class="tag">Caffeine</span><span class="tag">Birch Water</span>
+        </div>
+        <div style="display:flex; gap:32px;">
+          <div><div class="stat-number" style="font-size:36px;">$48</div><div class="stat-label">Moisturizer</div></div>
+          <div><div class="stat-number" style="font-size:36px;">$38</div><div class="stat-label">Eye Cream</div></div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:center; gap:40px;">
+        <div style="transform:scale(1.8); transform-origin:center;">
+          <div class="product-pump float-anim"></div>
+        </div>
+        <div style="transform:scale(1.5); transform-origin:center;">
+          <div class="product-tube float-anim" style="animation-delay:1s; height:90px; width:44px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 10: SUNSCREEN + MASK ══════════════ -->
+  <section class="slide bg-dark">
+    <div style="max-width:960px; width:100%;">
+      <div class="eyebrow">Products No. 09, 10 & 11</div>
+      <h2 class="slide-title">The Finish Line</h2>
+      <div class="grid-3" style="margin-top:40px;">
+        <div class="card" style="text-align:center;">
+          <div style="margin:0 auto 20px; transform:scale(1.3); transform-origin:center;">
+            <div class="product-tube" style="background:linear-gradient(135deg,#8aaa78,#5a7a4e); height:100px;"></div>
+          </div>
+          <h3 class="card-title">Forest Guard SPF50+</h3>
+          <p style="font-size:13px; color:rgba(242,237,228,0.6); line-height:1.6; margin:12px 0;">PA++++ broad-spectrum. Lightweight, no white cast. Green tea + zinc oxide.</p>
+          <div class="stat-number" style="font-size:28px;">$36</div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="margin:0 auto 20px; transform:scale(1.2); transform-origin:center;">
+            <div class="product-jar"><div class="jar-lid"></div></div>
+          </div>
+          <h3 class="card-title">Night Forest Mask</h3>
+          <p style="font-size:13px; color:rgba(242,237,228,0.6); line-height:1.6; margin:12px 0;">Overnight sleeping mask with ginseng root, honey extract, and snail secretion filtrate.</p>
+          <div class="stat-number" style="font-size:28px;">$44</div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="margin:0 auto 20px; transform:scale(1.2); transform-origin:center;">
+            <div class="product-sachet" style="margin:0 auto;"></div>
+          </div>
+          <h3 class="card-title">Forest Sheet Masks</h3>
+          <p style="font-size:13px; color:rgba(242,237,228,0.6); line-height:1.6; margin:12px 0;">5-sheet pack. Each mask soaked in centella + green tea essence. Biodegradable cotton.</p>
+          <div class="stat-number" style="font-size:28px;">$22</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 11: TARGET MARKET ══════════════ -->
+  <section class="slide bg-forest">
+    <div style="max-width:960px; width:100%;">
+      <div class="eyebrow">Target Market</div>
+      <h2 class="slide-title">Who SOOP Is For</h2>
+      <div class="grid-2" style="margin-top:40px;">
+        <div>
+          <div class="card" style="margin-bottom:20px;">
+            <div style="display:flex; align-items:center; gap:14px; margin-bottom:12px;">
+              <div style="font-size:28px;">👩‍💼</div>
+              <div>
+                <h3 class="card-title">Primary: Millennial Women 25–38</h3>
+              </div>
+            </div>
+            <p style="font-size:13px; color:rgba(242,237,228,0.65); line-height:1.7;">
+              Educated, income-conscious, already converted to skincare routines. Follows K-beauty trends on TikTok and YouTube. Values transparency, sustainability, and clinical proof. HHI $65K–$120K.
+            </p>
+          </div>
+          <div class="card">
+            <div style="display:flex; align-items:center; gap:14px; margin-bottom:12px;">
+              <div style="font-size:28px;">🧑‍🤝‍🧑</div>
+              <div>
+                <h3 class="card-title">Secondary: Gen Z Skintellectuals 18–24</h3>
+              </div>
+            </div>
+            <p style="font-size:13px; color:rgba(242,237,228,0.65); line-height:1.7;">
+              Ingredient-literate, TikTok-driven, loyal to brands that share their values. High UGC output. Gateway customers for long-term brand loyalty.
+            </p>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:20px;">
+            <h3 class="card-title" style="margin-bottom:12px;">Market Size</h3>
+            <div style="display:flex; gap:24px; flex-wrap:wrap;">
+              <div>
+                <div class="stat-number" style="font-size:40px;">$21B</div>
+                <div class="stat-label">K-Beauty Global Market (2024)</div>
+              </div>
+              <div>
+                <div class="stat-number" style="font-size:40px;">14%</div>
+                <div class="stat-label">CAGR Through 2030</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:12px;">Key Markets (Phase 1)</h3>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:14px; color:rgba(242,237,228,0.75);">🇺🇸 United States</span>
+                <span class="tag">Primary</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:14px; color:rgba(242,237,228,0.75);">🇨🇦 Canada</span>
+                <span class="tag">Primary</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:14px; color:rgba(242,237,228,0.75);">🇦🇺 Australia</span>
+                <span class="tag">Phase 2</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:14px; color:rgba(242,237,228,0.75);">🇬🇧 UK / EU</span>
+                <span class="tag">Phase 2</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 12: COMPETITIVE LANDSCAPE ══════════════ -->
+  <section class="slide bg-dark">
+    <div style="max-width:960px; width:100%;">
+      <div class="eyebrow">Competitive Landscape</div>
+      <h2 class="slide-title">The White Space We Own</h2>
+      <div class="grid-3" style="margin-top:40px;">
+        <div class="card">
+          <div class="eyebrow" style="color:rgba(242,237,228,0.4); margin-bottom:8px;">Mass K-Beauty</div>
+          <h3 class="card-title">Innisfree / Laneige</h3>
+          <div class="accent-line"></div>
+          <p style="font-size:13px; color:rgba(242,237,228,0.6); line-height:1.6; margin-bottom:12px;">
+            Large brands, wide distribution, but commoditized. No premium positioning. Limited DTC connection.
+          </p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span class="tag" style="background:rgba(255,80,80,0.1); border-color:rgba(255,80,80,0.3); color:#ff8080;">Competitor</span>
+          </div>
+        </div>
+        <div class="card" style="border-color:rgba(201,169,110,0.4); background:rgba(201,169,110,0.06);">
+          <div class="eyebrow" style="margin-bottom:8px;">SOOP 숲</div>
+          <h3 class="card-title">Premium Forest Botanicals</h3>
+          <div class="accent-line"></div>
+          <p style="font-size:13px; color:rgba(242,237,228,0.75); line-height:1.6; margin-bottom:12px;">
+            Forest-sourced ingredients + K-OEM science + premium DTC. The gap in the market no one has claimed.
+          </p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span class="tag">Our Position</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="eyebrow" style="color:rgba(242,237,228,0.4); margin-bottom:8px;">Luxury Skincare</div>
+          <h3 class="card-title">Tatcha / La Mer</h3>
+          <div class="accent-line"></div>
+          <p style="font-size:13px; color:rgba(242,237,228,0.6); line-height:1.6; margin-bottom:12px;">
+            Premium positioning but $80–$200 price points. Inaccessible to our core millennial audience.
+          </p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span class="tag" style="background:rgba(255,80,80,0.1); border-color:rgba(255,80,80,0.3); color:#ff8080;">Aspirational</span>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:24px; display:flex; gap:40px; align-items:center;">
+        <div style="flex:1;">
+          <h3 class="card-title" style="margin-bottom:8px;">SOOP's Differentiators</h3>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; flex:3;">
+          <span class="tag">Forest Narrative</span>
+          <span class="tag">$22–$54 Price Range</span>
+          <span class="tag">Clinical K-OEM</span>
+          <span class="tag">TikTok-Native</span>
+          <span class="tag">Sustainability Story</span>
+          <span class="tag">Ingredient Transparency</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 13: GO-TO-MARKET ══════════════ -->
+  <section class="slide bg-cream-dark">
+    <div style="max-width:960px; width:100%;">
+      <div class="eyebrow">Go-to-Market Strategy</div>
+      <h2 class="slide-title">Three Channels. One Mission.</h2>
+      <div class="grid-3" style="margin-top:40px;">
+        <div class="card" style="text-align:center;">
+          <div class="channel-icon" style="background:rgba(45,74,62,0.4); margin:0 auto 16px; font-size:28px;">🛍️</div>
+          <h3 class="card-title">DTC Website</h3>
+          <p style="font-size:13px; color:rgba(242,237,228,0.65); line-height:1.7; margin:12px 0;">
+            Shopify-powered flagship store. Full brand experience, highest margins (72–78%), subscription bundles, loyalty program.
+          </p>
+          <div class="stat-number" style="font-size:28px; margin-top:12px;">40%</div>
+          <div class="stat-label">Revenue Target Y1</div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div class="channel-icon" style="background:rgba(255,153,0,0.1); margin:0 auto 16px; font-size:28px;">📦</div>
+          <h3 class="card-title">Amazon US</h3>
+          <p style="font-size:13px; color:rgba(242,237,228,0.65); line-height:1.7; margin:12px 0;">
+            Amazon Seller Central with FBA fulfillment. Korean Beauty category dominates search. #BeautyFinds and #KBeauty adjacency.
+          </p>
+          <div class="stat-number" style="font-size:28px; margin-top:12px;">35%</div>
+          <div class="stat-label">Revenue Target Y1</div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div class="channel-icon" style="background:rgba(255,0,80,0.1); margin:0 auto 16px; font-size:28px;">📱</div>
+          <h3 class="card-title">TikTok Shop</h3>
+          <p style="font-size:13px; color:rgba(242,237,228,0.65); line-height:1.7; margin:12px 0;">
+            Live shopping sessions, micro-influencer seeding, #GRWM content. TikTok Shop's fastest-growing vertical is skincare.
+          </p>
+          <div class="stat-number" style="font-size:28px; margin-top:12px;">25%</div>
+          <div class="stat-label">Revenue Target Y1</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 14: CONTENT STRATEGY ══════════════ -->
+  <section class="slide bg-dark">
+    <div style="max-width:960px; width:100%;">
+      <div class="eyebrow">Content & Community</div>
+      <h2 class="slide-title">Content That Converts</h2>
+      <div class="grid-2" style="margin-top:40px;">
+        <div>
+          <div class="card" style="margin-bottom:16px;">
+            <h3 class="card-title" style="margin-bottom:12px;">📱 TikTok / Reels Strategy</h3>
+            <ul style="font-size:13px; color:rgba(242,237,228,0.65); line-height:2; list-style:none; padding:0;">
+              <li>→ "Get Ready With Me" featuring SOOP ritual</li>
+              <li>→ Ingredient education videos (ingredients.soop.co)</li>
+              <li>→ Korean forest sourcing behind-the-scenes</li>
+              <li>→ Before/after skincare transformation</li>
+              <li>→ KOL partnerships (100K–1M followers)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:12px;">📸 Instagram / Pinterest</h3>
+            <ul style="font-size:13px; color:rgba(242,237,228,0.65); line-height:2; list-style:none; padding:0;">
+              <li>→ Editorial-quality product photography</li>
+              <li>→ Korean forest lifestyle aesthetic</li>
+              <li>→ Customer UGC reposts and reviews</li>
+              <li>→ Shoppable posts via Meta Commerce</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:16px;">
+            <h3 class="card-title" style="margin-bottom:12px;">🤝 Influencer Tiers</h3>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.08);">
+                <div>
+                  <div style="font-size:13px; color:var(--cream);">Mega (1M+)</div>
+                  <div style="font-size:11px; color:rgba(242,237,228,0.5);">2 per quarter</div>
+                </div>
+                <span class="tag">Paid</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.08);">
+                <div>
+                  <div style="font-size:13px; color:var(--cream);">Mid-tier (100K–1M)</div>
+                  <div style="font-size:11px; color:rgba(242,237,228,0.5);">10 per quarter</div>
+                </div>
+                <span class="tag">Gifted + Commission</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0;">
+                <div>
+                  <div style="font-size:13px; color:var(--cream);">Micro (10K–100K)</div>
+                  <div style="font-size:11px; color:rgba(242,237,228,0.5);">50+ per quarter</div>
+                </div>
+                <span class="tag">Gifted / Affiliate</span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:8px;">📧 Email / SMS</h3>
+            <p style="font-size:13px; color:rgba(242,237,228,0.65); line-height:1.7;">
+              Klaviyo email sequences. Forest ritual welcome series, abandoned cart (15% recovery target), post-purchase replenishment at Day 45.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 15: MANUFACTURING ══════════════ -->
+  <section class="slide bg-forest">
+    <div style="max-width:960px; width:100%;">
+      <div class="eyebrow">Manufacturing Partners</div>
+      <h2 class="slide-title">Korean OEM Excellence</h2>
+      <div class="grid-2" style="margin-top:40px;">
+        <div class="mfg-card">
+          <div class="eyebrow" style="margin-bottom:12px;">Partner A</div>
+          <h3 class="card-title" style="font-size:28px; margin-bottom:4px;">Cosmax</h3>
+          <p style="font-size:12px; color:rgba(242,237,228,0.4); letter-spacing:0.08em; margin-bottom:16px;">COSMAX INC. · Seoul, South Korea</p>
+          <div class="accent-line"></div>
+          <p style="font-size:14px; color:rgba(242,237,228,0.7); line-height:1.75; margin-bottom:16px;">
+            One of the world's largest cosmetic OEM/ODM manufacturers. Supplies to 1,000+ brands globally including NARS, NYX, and Anastasia Beverly Hills. Best-in-class R&D for serums and actives.
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <span class="tag">Serums</span><span class="tag">Essences</span><span class="tag">Toners</span><span class="tag">ISO 22716</span>
+          </div>
+        </div>
+        <div class="mfg-card">
+          <div class="eyebrow" style="margin-bottom:12px;">Partner B</div>
+          <h3 class="card-title" style="font-size:28px; margin-bottom:4px;">Kolmar Korea</h3>
+          <p style="font-size:12px; color:rgba(242,237,228,0.4); letter-spacing:0.08em; margin-bottom:16px;">KOLMAR KOREA CO. · Seoul, South Korea</p>
+          <div class="accent-line"></div>
+          <p style="font-size:14px; color:rgba(242,237,228,0.7); line-height:1.75; margin-bottom:16px;">
+            Korea's largest cosmetics ODM. Produces for Amorepacific, LG Household & Health Care, and major prestige labels. Specializes in creams, sunscreens, and clinical formulations.
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <span class="tag">Moisturizers</span><span class="tag">Sunscreen</span><span class="tag">Masks</span><span class="tag">GMP Certified</span>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:24px; display:flex; gap:40px; align-items:center;">
+        <div>
+          <div class="stat-number" style="font-size:36px;">500</div>
+          <div class="stat-label">MOQ Per SKU</div>
+        </div>
+        <div>
+          <div class="stat-number" style="font-size:36px;">90</div>
+          <div class="stat-label">Days Lead Time</div>
+        </div>
+        <div>
+          <div class="stat-number" style="font-size:36px;">72%</div>
+          <div class="stat-label">Average Gross Margin</div>
+        </div>
+        <div>
+          <div class="stat-number" style="font-size:36px;">FDA</div>
+          <div class="stat-label">Cosmetic Compliance Included</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 16: UNIT ECONOMICS ══════════════ -->
+  <section class="slide bg-dark">
+    <div style="max-width:960px; width:100%;">
+      <div class="eyebrow">Unit Economics</div>
+      <h2 class="slide-title">The Numbers That Matter</h2>
+      <div class="grid-2" style="margin-top:40px;">
+        <div>
+          <div class="card" style="margin-bottom:16px;">
+            <h3 class="card-title" style="margin-bottom:16px;">Per-Unit Economics (Avg SKU)</h3>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.07);">
+                <span style="font-size:14px; color:rgba(242,237,228,0.7);">Average Retail Price</span>
+                <span style="font-size:14px; color:var(--cream); font-weight:600;">$38.00</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.07);">
+                <span style="font-size:14px; color:rgba(242,237,228,0.7);">COGS (formula + pkg)</span>
+                <span style="font-size:14px; color:rgba(242,237,228,0.75);">-$7.20</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.07);">
+                <span style="font-size:14px; color:rgba(242,237,228,0.7);">Fulfillment + Shipping</span>
+                <span style="font-size:14px; color:rgba(242,237,228,0.75);">-$4.50</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.07);">
+                <span style="font-size:14px; color:rgba(242,237,228,0.7);">Payment Processing</span>
+                <span style="font-size:14px; color:rgba(242,237,228,0.75);">-$1.10</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; padding:12px 0; background:rgba(201,169,110,0.08); border-radius:8px; padding:12px;">
+                <span style="font-size:15px; color:var(--cream); font-weight:600;">Contribution Margin</span>
+                <span style="font-size:15px; color:var(--gold); font-weight:600;">$25.20 (66%)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:16px;">Customer Economics</h3>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.07);">
+                <span style="font-size:14px; color:rgba(242,237,228,0.7);">Avg Order Value</span>
+                <span style="font-size:14px; color:var(--cream); font-weight:600;">$78</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.07);">
+                <span style="font-size:14px; color:rgba(242,237,228,0.7);">Customer Acq. Cost (blended)</span>
+                <span style="font-size:14px; color:rgba(242,237,228,0.75);">$22</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.07);">
+                <span style="font-size:14px; color:rgba(242,237,228,0.7);">Repeat Purchase Rate</span>
+                <span style="font-size:14px; color:rgba(242,237,228,0.75);">38%</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.07);">
+                <span style="font-size:14px; color:rgba(242,237,228,0.7);">Orders Per Year (avg)</span>
+                <span style="font-size:14px; color:rgba(242,237,228,0.75);">2.8x</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; padding:12px; background:rgba(201,169,110,0.08); border-radius:8px;">
+                <span style="font-size:15px; color:var(--cream); font-weight:600;">12-Month LTV</span>
+                <span style="font-size:15px; color:var(--gold); font-weight:600;">$218</span>
+              </div>
+              <div style="text-align:center; padding-top:4px;">
+                <span style="font-size:13px; color:rgba(242,237,228,0.5);">LTV:CAC Ratio = </span>
+                <span style="font-size:16px; color:var(--gold); font-weight:600;">9.9x</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 17: STARTUP COSTS ══════════════ -->
+  <section class="slide bg-cream-dark">
+    <div style="max-width:960px; width:100%;">
+      <div class="eyebrow">Capital Requirements</div>
+      <h2 class="slide-title">$150K Startup Budget</h2>
+      <div class="grid-2" style="margin-top:40px;">
+        <div>
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:20px;">Use of Funds Breakdown</h3>
+            <div style="display:flex; flex-direction:column; gap:0;">
+              <div style="display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.07);">
+                <div style="width:4px; height:36px; background:var(--gold); border-radius:2px; flex-shrink:0;"></div>
+                <div style="flex:1;">
+                  <div style="font-size:14px; color:var(--cream);">Inventory — Initial Run (11 SKUs)</div>
+                  <div style="font-size:11px; color:rgba(242,237,228,0.4);">500 units × avg $7.20 COGS × 11 SKUs</div>
+                </div>
+                <div style="font-size:16px; font-weight:600; color:var(--gold);">$79K</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.07);">
+                <div style="width:4px; height:36px; background:var(--moss); border-radius:2px; flex-shrink:0;"></div>
+                <div style="flex:1;">
+                  <div style="font-size:14px; color:var(--cream);">Brand & Packaging Design</div>
+                  <div style="font-size:11px; color:rgba(242,237,228,0.4);">Logo, guidelines, photography, copy</div>
+                </div>
+                <div style="font-size:16px; font-weight:600; color:var(--cream);">$18K</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.07);">
+                <div style="width:4px; height:36px; background:var(--light-moss); border-radius:2px; flex-shrink:0;"></div>
+                <div style="flex:1;">
+                  <div style="font-size:14px; color:var(--cream);">Website + Tech Stack</div>
+                  <div style="font-size:11px; color:rgba(242,237,228,0.4);">Shopify Plus, apps, integrations</div>
+                </div>
+                <div style="font-size:16px; font-weight:600; color:var(--cream);">$12K</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.07);">
+                <div style="width:4px; height:36px; background:rgba(201,169,110,0.5); border-radius:2px; flex-shrink:0;"></div>
+                <div style="flex:1;">
+                  <div style="font-size:14px; color:var(--cream);">Launch Marketing</div>
+                  <div style="font-size:11px; color:rgba(242,237,228,0.4);">Paid social, influencer seeding, PR</div>
+                </div>
+                <div style="font-size:16px; font-weight:600; color:var(--cream);">$28K</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:12px; padding:12px 0;">
+                <div style="width:4px; height:36px; background:rgba(255,255,255,0.2); border-radius:2px; flex-shrink:0;"></div>
+                <div style="flex:1;">
+                  <div style="font-size:14px; color:var(--cream);">Working Capital / Reserve</div>
+                  <div style="font-size:11px; color:rgba(242,237,228,0.4);">Operations buffer, 60-day runway</div>
+                </div>
+                <div style="font-size:16px; font-weight:600; color:var(--cream);">$13K</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="card" style="text-align:center;">
+            <div class="stat-number">$150K</div>
+            <div class="stat-label" style="margin-top:4px;">Total Startup Capital Required</div>
+          </div>
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:12px;">Funding Sources</h3>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <div style="display:flex; justify-content:space-between; font-size:13px; color:rgba(242,237,228,0.7);">
+                <span>Founder Capital</span><span style="color:var(--cream);">$75K (50%)</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:13px; color:rgba(242,237,228,0.7);">
+                <span>Angel / Friends & Family</span><span style="color:var(--cream);">$50K (33%)</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:13px; color:rgba(242,237,228,0.7);">
+                <span>SBA Microloan</span><span style="color:var(--cream);">$25K (17%)</span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:8px;">Break-Even Timeline</h3>
+            <p style="font-size:13px; color:rgba(242,237,228,0.65); line-height:1.6;">
+              At 400 units/month avg across channels, break-even is projected at <strong style="color:var(--gold);">Month 7</strong> post-launch.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 18: REVENUE PROJECTIONS ══════════════ -->
+  <section class="slide bg-dark">
+    <div style="max-width:960px; width:100%; text-align:center;">
+      <div class="eyebrow">Financial Projections</div>
+      <h2 class="slide-title">The Growth Trajectory</h2>
+      <div class="bar-chart" style="margin:48px auto 0; max-width:700px;">
+        <div class="bar-col">
+          <div class="bar-value">$150K</div>
+          <div class="bar-fill" style="height:40px; background:linear-gradient(to top, #2D4A3E, #4a6e5a);"></div>
+          <div class="bar-label">Startup</div>
+          <div style="font-size:11px; color:rgba(242,237,228,0.35);">Investment</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-value">$850K</div>
+          <div class="bar-fill" style="height:95px;"></div>
+          <div class="bar-label">Year 1</div>
+          <div style="font-size:11px; color:rgba(242,237,228,0.35);">Revenue</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-value">$1.2M</div>
+          <div class="bar-fill" style="height:140px;"></div>
+          <div class="bar-label">Year 2</div>
+          <div style="font-size:11px; color:rgba(242,237,228,0.35);">Revenue</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-value">$6–9M</div>
+          <div class="bar-fill" style="height:220px; background:linear-gradient(to top, var(--green), var(--moss), var(--gold));"></div>
+          <div class="bar-label">Year 3</div>
+          <div style="font-size:11px; color:rgba(242,237,228,0.35);">Revenue</div>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:center; gap:48px; margin-top:48px;">
+        <div class="card-sm" style="text-align:center; min-width:140px;">
+          <div class="stat-number" style="font-size:36px;">72%</div>
+          <div class="stat-label">Gross Margin Target</div>
+        </div>
+        <div class="card-sm" style="text-align:center; min-width:140px;">
+          <div class="stat-number" style="font-size:36px;">18%</div>
+          <div class="stat-label">EBITDA Margin Y3</div>
+        </div>
+        <div class="card-sm" style="text-align:center; min-width:140px;">
+          <div class="stat-number" style="font-size:36px;">5x</div>
+          <div class="stat-label">3-Year Revenue Multiple</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 19: GROWTH MILESTONES ══════════════ -->
+  <section class="slide bg-forest">
+    <div style="max-width:960px; width:100%;">
+      <div class="eyebrow">Roadmap</div>
+      <h2 class="slide-title">Milestones & Expansion</h2>
+      <div class="timeline" style="margin-top:40px;">
+        <div class="timeline-item">
+          <div class="timeline-dot">Q1</div>
+          <div>
+            <div style="font-size:11px; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:6px;">2027 · Launch</div>
+            <p style="font-size:14px; color:rgba(242,237,228,0.75); line-height:1.6;">
+              DTC launch. First inventory run. Influencer seeding (100 micro-KOLs). Amazon listing live. TikTok account activated.
+            </p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">Q2</div>
+          <div>
+            <div style="font-size:11px; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:6px;">2027 · Momentum</div>
+            <p style="font-size:14px; color:rgba(242,237,228,0.75); line-height:1.6;">
+              First TikTok viral moment target. Paid social scaling. Amazon brand registry + A+ content. First PR placements (Allure, Byrdie, Who What Wear).
+            </p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">Q4</div>
+          <div>
+            <div style="font-size:11px; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:6px;">2027 · Scale</div>
+            <p style="font-size:14px; color:rgba(242,237,228,0.75); line-height:1.6;">
+              $850K revenue milestone. Begin wholesale conversations (Urban Outfitters, Revolve). Launch subscription bundle program. Canada market entry.
+            </p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">Y2</div>
+          <div>
+            <div style="font-size:11px; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:6px;">2028 · Retail</div>
+            <p style="font-size:14px; color:rgba(242,237,228,0.75); line-height:1.6;">
+              First retail partnership (Sephora / Ulta pitch). Australia & UK DTC launch. Product line expansion to 15 SKUs. Series A exploration ($2M–$5M).
+            </p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">Y3</div>
+          <div>
+            <div style="font-size:11px; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:6px;">2029 · $6–9M Revenue</div>
+            <p style="font-size:14px; color:rgba(242,237,228,0.75); line-height:1.6;">
+              Full Sephora / Ulta distribution. EU expansion. Brand acquisition target or Series B. Flagship Korean pop-up activation (NYC, LA).
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 20: SUSTAINABILITY ══════════════ -->
+  <section class="slide bg-dark">
+    <div style="max-width:960px; width:100%; text-align:center;">
+      <div class="eyebrow">ESG & Sustainability</div>
+      <h2 class="slide-title">Good for Skin. Good for Earth.</h2>
+      <div class="grid-4" style="margin-top:48px;">
+        <div class="card" style="text-align:center;">
+          <div style="font-size:40px; margin-bottom:12px;">🌱</div>
+          <h3 class="card-title" style="font-size:16px;">Clean Ingredients</h3>
+          <p style="font-size:12px; color:rgba(242,237,228,0.6); line-height:1.6; margin-top:8px;">No parabens, sulfates, artificial fragrances. Dermatologically tested clean formulas.</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:40px; margin-bottom:12px;">📦</div>
+          <h3 class="card-title" style="font-size:16px;">Eco Packaging</h3>
+          <p style="font-size:12px; color:rgba(242,237,228,0.6); line-height:1.6; margin-top:8px;">FSC-certified paper, PCR plastic components, biodegradable shipping materials.</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:40px; margin-bottom:12px;">🐰</div>
+          <h3 class="card-title" style="font-size:16px;">Cruelty-Free</h3>
+          <p style="font-size:12px; color:rgba(242,237,228,0.6); line-height:1.6; margin-top:8px;">No animal testing at any stage — from raw ingredients to finished product. Leaping Bunny certification target.</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:40px; margin-bottom:12px;">🌍</div>
+          <h3 class="card-title" style="font-size:16px;">Carbon Neutral</h3>
+          <p style="font-size:12px; color:rgba(242,237,228,0.6); line-height:1.6; margin-top:8px;">1% of revenue pledged to Korean reforestation. Carbon-neutral shipping by 2027.</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:28px; display:inline-block; text-align:left; padding:24px 32px; max-width:600px;">
+        <p style="font-size:14px; color:rgba(242,237,228,0.75); line-height:1.75; font-style:italic;">
+          "The forest gives us everything. We owe it back. For every SOOP product sold, we fund one square meter of Korean forest restoration through our 1% for the Earth commitment."
+        </p>
+        <div style="font-size:12px; color:var(--gold); margin-top:8px; letter-spacing:0.1em;">— SOOP Brand Charter</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 21: WHY NOW ══════════════ -->
+  <section class="slide bg-cream-dark">
+    <div style="max-width:960px; width:100%; text-align:center;">
+      <div class="eyebrow">The Opportunity</div>
+      <h2 class="slide-title">Why SOOP. Why Now.</h2>
+      <div class="grid-3" style="margin-top:48px;">
+        <div class="card">
+          <div style="font-size:36px; margin-bottom:12px;">📈</div>
+          <h3 class="card-title">K-Beauty Boom</h3>
+          <p style="font-size:13px; color:rgba(242,237,228,0.65); line-height:1.7; margin-top:8px;">Global K-beauty market hitting $21B. American consumers are actively seeking authentic Korean formulations — not Western interpretations.</p>
+        </div>
+        <div class="card">
+          <div style="font-size:36px; margin-bottom:12px;">🛒</div>
+          <h3 class="card-title">TikTok Commerce</h3>
+          <p style="font-size:13px; color:rgba(242,237,228,0.65); line-height:1.7; margin-top:8px;">TikTok Shop generated $20B+ GMV in 2024. Skincare is the #1 fastest-growing category. Organic reach still available to early movers.</p>
+        </div>
+        <div class="card">
+          <div style="font-size:36px; margin-bottom:12px;">🏭</div>
+          <h3 class="card-title">OEM Access</h3>
+          <p style="font-size:13px; color:rgba(242,237,228,0.65); line-height:1.7; margin-top:8px;">Korean OEM partners now accessible at 500-unit MOQs. World-class formulation available to indie brands — a structural advantage that didn't exist 5 years ago.</p>
+        </div>
+      </div>
+      <div style="margin-top:40px; display:flex; gap:40px; justify-content:center;">
+        <div>
+          <div class="stat-number">$21B</div>
+          <div class="stat-label">K-Beauty Market Size</div>
+        </div>
+        <div>
+          <div class="stat-number">14%</div>
+          <div class="stat-label">Annual Growth Rate</div>
+        </div>
+        <div>
+          <div class="stat-number">78%</div>
+          <div class="stat-label">US Consumers Open to K-Beauty</div>
+        </div>
+        <div>
+          <div class="stat-number">2027</div>
+          <div class="stat-label">Our Launch Year</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 22: CLOSING / CTA ══════════════ -->
+  <section class="slide closing-bg" style="text-align:center;">
+    <div class="korean" style="position:absolute; opacity:0.04; font-size:280px; top:50%; left:50%; transform:translate(-50%,-50%); font-family:'Playfair Display',serif; color:var(--cream); pointer-events:none; white-space:nowrap;">숲</div>
+    <div class="eyebrow">Join the Forest</div>
+    <h1 class="hero-title" style="font-size:clamp(48px,8vw,96px);">SOOP 숲</h1>
+    <div class="shimmer-line"></div>
+    <p class="lead" style="text-align:center; margin:0 auto;">
+      From the Korean Forest to Your Skin.
+    </p>
+    <div style="margin-top:48px; display:flex; gap:20px; flex-wrap:wrap; justify-content:center;">
+      <div class="card-sm" style="min-width:200px; text-align:center;">
+        <div style="font-size:11px; letter-spacing:0.15em; color:rgba(242,237,228,0.4); text-transform:uppercase; margin-bottom:6px;">Investment</div>
+        <div class="stat-number" style="font-size:32px;">$150K</div>
+        <div class="stat-label">Seed Round</div>
+      </div>
+      <div class="card-sm" style="min-width:200px; text-align:center;">
+        <div style="font-size:11px; letter-spacing:0.15em; color:rgba(242,237,228,0.4); text-transform:uppercase; margin-bottom:6px;">Year 3 Target</div>
+        <div class="stat-number" style="font-size:32px;">$9M</div>
+        <div class="stat-label">Revenue</div>
+      </div>
+      <div class="card-sm" style="min-width:200px; text-align:center;">
+        <div style="font-size:11px; letter-spacing:0.15em; color:rgba(242,237,228,0.4); text-transform:uppercase; margin-bottom:6px;">Contact</div>
+        <div style="font-size:14px; color:var(--cream); margin-top:4px;">hello@soopskin.com</div>
+        <div style="font-size:13px; color:rgba(242,237,228,0.5);">soopskin.com</div>
+      </div>
+    </div>
+    <div style="margin-top:48px; display:flex; justify-content:center; gap:20px;">
+      <div class="float-anim"><div class="product-bottle"><div class="label-text">SOOP</div></div></div>
+      <div class="float-anim" style="animation-delay:0.5s; transform:scale(1.2);"><div class="product-pump"></div></div>
+      <div class="float-anim" style="animation-delay:1s;"><div class="product-dropper"></div></div>
+      <div class="float-anim" style="animation-delay:1.5s;"><div class="product-jar"><div class="jar-lid"></div></div></div>
+    </div>
+  </section>
+
+</div><!-- /deck -->
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const dotsContainer = document.getElementById('dots');
+  const slideLabel = document.getElementById('slide-label');
+  let current = 0;
+  let prev = -1;
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goTo(i);
+    dotsContainer.appendChild(dot);
+  });
+
+  function goTo(n) {
+    if (n === current) return;
+    slides[current].classList.remove('active');
+    slides[current].classList.add('prev');
+    setTimeout(() => { slides[current].classList.remove('prev'); }, 650);
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dotsContainer.querySelectorAll('.dot').forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+    });
+    slideLabel.textContent = String(current + 1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0');
+  }
+
+  function changeSlide(dir) { goTo(current + dir); }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changeSlide(-1);
+  });
+
+  // Touch/swipe
+  let touchX = 0;
+  document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; });
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) changeSlide(dx < 0 ? 1 : -1);
+  });
+</script>
+</body>
+</html>

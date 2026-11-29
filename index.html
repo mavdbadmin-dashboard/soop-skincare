@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOOP 숲 — From the Korean Forest to Your Skin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green: #2D4A3E;
+  --cream: #F2EDE4;
+  --moss: #7A8C6E;
+  --light-moss: #A8BA9A;
+  --dark-green: #1a2e26;
+  --deeper: #0e1d16;
+  --gold: #C9A96E;
+  --gold-light: #e0c18a;
+  --white: #FFFFFF;
+  --text-dark: #1a2e26;
+  --text-muted: #6a7a6a;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Work Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+/* ══════════════════════════════════════
+   NAVBAR
+══════════════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px;
+  height: 72px;
+  background: rgba(242,237,228,0.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(45,74,62,0.1);
+  transition: all 0.3s;
+}
+nav.scrolled {
+  background: rgba(26,46,38,0.95);
+}
+nav.scrolled .nav-link, nav.scrolled .nav-logo { color: var(--cream); }
+nav.scrolled .nav-cta { background: var(--gold); color: var(--dark-green); }
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 700;
+  color: var(--green);
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+.nav-logo span { color: var(--gold); }
+
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-link {
+  font-size: 13px; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--green); text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-link:hover { color: var(--gold); }
+
+.nav-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 24px; border-radius: 40px;
+  background: var(--green); color: var(--cream);
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  text-decoration: none; transition: all 0.3s;
+  cursor: pointer; border: none;
+}
+.nav-cta:hover { background: var(--gold); color: var(--dark-green); transform: translateY(-1px); }
+
+/* ══════════════════════════════════════
+   HERO
+══════════════════════════════════════ */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex; align-items: center;
+  background: radial-gradient(ellipse at 20% 50%, #1a3328 0%, #0d1f19 60%, #080f0c 100%);
+  overflow: hidden;
+  padding: 120px 80px 80px;
+}
+
+.hero-bg-text {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(180px, 25vw, 400px);
+  color: rgba(255,255,255,0.025);
+  white-space: nowrap; pointer-events: none;
+  user-select: none;
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  flex: 1; max-width: 600px;
+}
+
+.hero-eyebrow {
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 20px;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(72px, 10vw, 140px);
+  color: var(--cream); line-height: 0.9;
+  font-weight: 700; margin-bottom: 8px;
+}
+.hero-subtitle-kr {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 52px);
+  color: rgba(242,237,228,0.35);
+  font-style: italic; margin-bottom: 28px;
+}
+
+.hero-tagline {
+  font-size: 17px; line-height: 1.65;
+  color: rgba(242,237,228,0.7);
+  max-width: 440px; margin-bottom: 40px;
+}
+
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 16px 36px; border-radius: 40px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  color: var(--dark-green); font-size: 13px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  text-decoration: none; cursor: pointer; border: none;
+  transition: all 0.3s;
+  box-shadow: 0 8px 32px rgba(201,169,110,0.4);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,169,110,0.5); }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 16px 32px; border-radius: 40px;
+  border: 1px solid rgba(242,237,228,0.3);
+  color: var(--cream); font-size: 13px; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  text-decoration: none; cursor: pointer; background: transparent;
+  transition: all 0.3s;
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+.hero-products {
+  position: relative; flex: 0 0 auto;
+  display: flex; align-items: flex-end;
+  gap: 24px; padding: 60px 40px;
+  z-index: 2;
+}
+
+.hero-glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(45,74,62,0.3) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-stats {
+  display: flex; gap: 40px; margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.hero-stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px; color: var(--cream); font-weight: 700;
+}
+.hero-stat-label {
+  font-size: 11px; color: rgba(242,237,228,0.4);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* scroll indicator */
+.scroll-indicator {
+  position: absolute; bottom: 36px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: rgba(242,237,228,0.3);
+  font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+  animation: fadeUpDown 2s ease-in-out infinite;
+}
+@keyframes fadeUpDown {
+  0%, 100% { opacity: 0.3; transform: translateX(-50%) translateY(0); }
+  50% { opacity: 0.7; transform: translateX(-50%) translateY(-6px); }
+}
+.scroll-indicator::after {
+  content: '';
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, rgba(242,237,228,0.4), transparent);
+}
+
+/* ══════════════════════════════════════
+   CSS PRODUCT MOCKUPS
+══════════════════════════════════════ */
+.pm-bottle {
+  position: relative;
+  width: 64px; height: 148px;
+  background: linear-gradient(145deg, #3a5a4a 0%, #2D4A3E 45%, #1a3028 100%);
+  border-radius: 8px 8px 14px 14px;
+  box-shadow: 6px 12px 36px rgba(0,0,0,0.6), inset 2px 0 8px rgba(255,255,255,0.07), inset -1px 0 4px rgba(0,0,0,0.3);
+}
+.pm-bottle::before {
+  content: ''; position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+  width: 20px; height: 24px;
+  background: linear-gradient(to bottom, #5a7a68, #2D4A3E);
+  border-radius: 4px 4px 0 0;
+}
+.pm-bottle .pm-label {
+  position: absolute; top: 20%; left: 8%; right: 8%; bottom: 20%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 7px; letter-spacing: 0.15em; color: rgba(242,237,228,0.5);
+  text-transform: uppercase; writing-mode: vertical-rl;
+}
+
+.pm-pump {
+  position: relative;
+  width: 72px; height: 172px;
+  background: linear-gradient(145deg, #3f6052 0%, #2D4A3E 100%);
+  border-radius: 10px 10px 16px 16px;
+  box-shadow: 8px 14px 40px rgba(0,0,0,0.65), inset 3px 0 10px rgba(255,255,255,0.07);
+}
+.pm-pump::before {
+  content: ''; position: absolute; top: -32px; left: 50%; transform: translateX(-50%);
+  width: 10px; height: 36px;
+  background: linear-gradient(to bottom, #8aaa78, #3D6050);
+  border-radius: 5px 5px 0 0;
+}
+.pm-pump::after {
+  content: ''; position: absolute; top: -34px; left: 50%;
+  transform: translateX(-50%) rotate(-90deg);
+  width: 24px; height: 10px;
+  background: #7A8C6E; border-radius: 5px;
+}
+.pm-pump .pm-label {
+  position: absolute; top: 15%; left: 8%; right: 8%; bottom: 15%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 7px; letter-spacing: 0.15em; color: rgba(242,237,228,0.45);
+  text-transform: uppercase; writing-mode: vertical-rl;
+}
+
+.pm-dropper {
+  position: relative;
+  width: 48px; height: 158px;
+  background: linear-gradient(145deg, rgba(50,80,66,0.6) 0%, rgba(26,48,40,0.9) 100%);
+  border-radius: 8px 8px 18px 18px;
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 6px 12px 36px rgba(0,0,0,0.65), inset 2px 0 8px rgba(255,255,255,0.05);
+  backdrop-filter: blur(4px);
+}
+.pm-dropper::before {
+  content: ''; position: absolute; top: -26px; left: 50%; transform: translateX(-50%);
+  width: 14px; height: 30px;
+  background: linear-gradient(to bottom, #7A8C6E, #2D4A3E);
+  border-radius: 20px 20px 0 0;
+}
+
+.pm-jar {
+  position: relative;
+  width: 96px; height: 68px;
+  background: linear-gradient(145deg, #4a6a58 0%, #2D4A3E 55%, #1e3630 100%);
+  border-radius: 8px 8px 48% 48% / 8px 8px 20px 20px;
+  box-shadow: 6px 10px 28px rgba(0,0,0,0.6), inset 2px 0 8px rgba(255,255,255,0.07);
+}
+.pm-jar .pm-lid {
+  position: absolute; top: -13px; left: 4px; right: 4px; height: 18px;
+  background: linear-gradient(to bottom, #5a8068, #2D4A3E);
+  border-radius: 6px 6px 0 0;
+}
+
+.pm-tube {
+  position: relative;
+  width: 48px; height: 128px;
+  background: linear-gradient(145deg, #8aaa78 0%, #7A8C6E 50%, #5a6e52 100%);
+  border-radius: 8px 8px 20px 20px;
+  box-shadow: 5px 10px 24px rgba(0,0,0,0.5), inset 2px 0 6px rgba(255,255,255,0.1);
+}
+.pm-tube::before {
+  content: ''; position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
+  width: 16px; height: 14px;
+  background: linear-gradient(to bottom, #2D4A3E, #1a3028);
+  border-radius: 3px 3px 0 0;
+}
+
+/* Float animations */
+@keyframes float1 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+@keyframes float2 { 0%,100%{transform:translateY(-6px)} 50%{transform:translateY(8px)} }
+@keyframes float3 { 0%,100%{transform:translateY(-10px)} 50%{transform:translateY(4px)} }
+@keyframes float4 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+.f1{animation:float1 4.2s ease-in-out infinite}
+.f2{animation:float2 3.8s ease-in-out infinite}
+.f3{animation:float3 4.6s ease-in-out infinite}
+.f4{animation:float4 3.5s ease-in-out infinite}
+
+/* ══════════════════════════════════════
+   SECTION SHARED STYLES
+══════════════════════════════════════ */
+.section-eyebrow {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 16px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 60px);
+  line-height: 1.1; color: var(--green);
+  margin-bottom: 20px;
+}
+.section-title.on-dark { color: var(--cream); }
+.section-lead {
+  font-size: 17px; line-height: 1.75;
+  color: var(--text-muted); max-width: 600px;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+
+/* ══════════════════════════════════════
+   BRAND STORY
+══════════════════════════════════════ */
+#brand-story {
+  padding: 120px 0;
+  background: var(--cream);
+}
+
+.story-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+}
+
+.story-visual {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  height: 480px;
+}
+.story-bg-circle {
+  position: absolute;
+  width: 380px; height: 380px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(45,74,62,0.08) 0%, transparent 70%);
+  border: 1px solid rgba(45,74,62,0.08);
+}
+.story-products {
+  position: relative; display: flex; align-items: flex-end;
+  gap: 20px; z-index: 2;
+}
+
+.story-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: 80px; color: rgba(45,74,62,0.08);
+  line-height: 0.5; margin-bottom: 24px;
+}
+.story-text h2 { margin-bottom: 20px; }
+.story-text p { margin-bottom: 16px; }
+
+.story-pillars {
+  display: flex; gap: 0;
+  margin-top: 40px;
+  border: 1px solid rgba(45,74,62,0.12);
+  border-radius: 16px; overflow: hidden;
+}
+.pillar {
+  flex: 1; padding: 24px 20px; text-align: center;
+  border-right: 1px solid rgba(45,74,62,0.1);
+}
+.pillar:last-child { border-right: none; }
+.pillar-icon { font-size: 28px; margin-bottom: 8px; }
+.pillar-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+
+/* ══════════════════════════════════════
+   INGREDIENTS
+══════════════════════════════════════ */
+#ingredients {
+  padding: 120px 0;
+  background: var(--green);
+  position: relative; overflow: hidden;
+}
+#ingredients::before {
+  content: '숲';
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Playfair Display', serif;
+  font-size: 400px; color: rgba(255,255,255,0.025);
+  pointer-events: none; user-select: none;
+}
+
+.ingredients-header { text-align: center; margin-bottom: 72px; }
+.ingredients-header .section-lead { margin: 0 auto; color: rgba(242,237,228,0.65); }
+
+.ingredient-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+.ingredient-card {
+  position: relative;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px; padding: 32px 24px;
+  text-align: center;
+  backdrop-filter: blur(8px);
+  transition: all 0.4s;
+  overflow: hidden;
+  cursor: default;
+}
+.ingredient-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(201,169,110,0.08) 0%, transparent 60%);
+  opacity: 0; transition: opacity 0.4s;
+}
+.ingredient-card:hover { transform: translateY(-8px); border-color: rgba(201,169,110,0.3); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+.ingredient-card:hover::before { opacity: 1; }
+
+.ingredient-emoji { font-size: 48px; margin-bottom: 16px; display: block; }
+.ingredient-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; color: var(--cream); margin-bottom: 8px;
+}
+.ingredient-benefit {
+  font-size: 12px; line-height: 1.65;
+  color: rgba(242,237,228,0.6);
+}
+.ingredient-origin {
+  display: inline-block; margin-top: 14px;
+  padding: 3px 10px; border-radius: 20px;
+  background: rgba(201,169,110,0.15);
+  border: 1px solid rgba(201,169,110,0.25);
+  font-size: 10px; letter-spacing: 0.1em;
+  color: var(--gold); text-transform: uppercase;
+}
+
+/* ══════════════════════════════════════
+   PRODUCT COLLECTION
+══════════════════════════════════════ */
+#collection {
+  padding: 120px 0;
+  background: #f7f3ec;
+}
+
+.collection-header {
+  display: flex; justify-content: space-between;
+  align-items: flex-end; margin-bottom: 60px;
+}
+.collection-header .section-lead { max-width: 400px; }
+
+.product-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.product-card {
+  background: var(--white);
+  border-radius: 20px; overflow: hidden;
+  transition: all 0.4s;
+  cursor: pointer;
+  box-shadow: 0 2px 12px rgba(45,74,62,0.06);
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(45,74,62,0.15);
+}
+
+.product-card-visual {
+  height: 220px;
+  background: linear-gradient(135deg, #e8f0e8 0%, #d4e4d4 100%);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 20px;
+  position: relative; overflow: hidden;
+}
+.product-card-visual::before {
+  content: '';
+  position: absolute; top: -40px; right: -40px;
+  width: 120px; height: 120px; border-radius: 50%;
+  background: rgba(45,74,62,0.06);
+}
+.product-card-visual.v2 { background: linear-gradient(135deg, #e4ece8 0%, #cddfd4 100%); }
+.product-card-visual.v3 { background: linear-gradient(135deg, #e8ede4 0%, #d8e4d0 100%); }
+.product-card-visual.v4 { background: linear-gradient(135deg, #edeae4 0%, #e0d8c8 100%); }
+.product-card-visual.v5 { background: linear-gradient(135deg, #e4ebe8 0%, #ccdbd2 100%); }
+.product-card-visual.v6 { background: linear-gradient(135deg, #ece8e4 0%, #ddd4c8 100%); }
+
+.product-card-info { padding: 20px 22px 24px; }
+.product-category {
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--moss); margin-bottom: 6px;
+}
+.product-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; color: var(--green); margin-bottom: 8px;
+}
+.product-desc {
+  font-size: 13px; line-height: 1.6;
+  color: var(--text-muted); margin-bottom: 16px;
+}
+.product-footer {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.product-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; color: var(--green); font-weight: 600;
+}
+.btn-add {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 18px; border-radius: 30px;
+  background: var(--green); color: var(--cream);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  border: none; cursor: pointer; transition: all 0.3s;
+}
+.btn-add:hover { background: var(--gold); color: var(--dark-green); }
+.btn-add.added { background: var(--gold); color: var(--dark-green); }
+
+/* ══════════════════════════════════════
+   RITUAL SECTION
+══════════════════════════════════════ */
+#ritual {
+  padding: 120px 0;
+  background: var(--cream);
+  position: relative;
+}
+
+.ritual-header { text-align: center; margin-bottom: 80px; }
+
+.ritual-steps {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 0; position: relative;
+}
+.ritual-steps::before {
+  content: '';
+  position: absolute; top: 44px; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--moss), transparent);
+}
+
+.ritual-step { text-align: center; padding: 0 16px; position: relative; }
+
+.step-num {
+  width: 88px; height: 88px; border-radius: 50%;
+  background: var(--green);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; color: var(--cream); font-weight: 700;
+  box-shadow: 0 8px 32px rgba(45,74,62,0.3);
+  position: relative; z-index: 2;
+  transition: all 0.3s;
+}
+.ritual-step:hover .step-num {
+  background: var(--gold); color: var(--dark-green);
+  transform: scale(1.1);
+}
+
+.step-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; color: var(--green); margin-bottom: 10px;
+}
+.step-product { font-size: 12px; color: var(--gold); font-weight: 600; letter-spacing: 0.08em; margin-bottom: 8px; }
+.step-desc { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+.step-visual {
+  margin: 16px auto 0;
+  display: flex; justify-content: center;
+  transform: scale(0.8); transform-origin: top center;
+}
+
+/* ══════════════════════════════════════
+   REVIEWS
+══════════════════════════════════════ */
+#reviews {
+  padding: 120px 0;
+  background: var(--green);
+}
+
+.reviews-header { text-align: center; margin-bottom: 64px; }
+.reviews-header .section-title { color: var(--cream); }
+.reviews-header .section-lead { color: rgba(242,237,228,0.6); margin: 0 auto; }
+
+.reviews-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.review-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px; padding: 28px;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s;
+}
+.review-card:hover {
+  background: rgba(255,255,255,0.09);
+  transform: translateY(-4px);
+}
+.review-card.featured {
+  grid-column: span 2;
+  background: rgba(201,169,110,0.08);
+  border-color: rgba(201,169,110,0.25);
+}
+
+.stars { color: var(--gold); font-size: 14px; letter-spacing: 2px; margin-bottom: 14px; }
+.review-text {
+  font-size: 14px; line-height: 1.75;
+  color: rgba(242,237,228,0.8);
+  margin-bottom: 20px; font-style: italic;
+}
+.review-featured-text {
+  font-size: 17px; line-height: 1.75;
+  color: rgba(242,237,228,0.9);
+  margin-bottom: 20px; font-style: italic;
+}
+.review-author {
+  display: flex; align-items: center; gap: 12px;
+}
+.review-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 700;
+  background: linear-gradient(135deg, var(--moss) 0%, var(--green) 100%);
+  color: var(--cream); font-family: 'Playfair Display', serif;
+  flex-shrink: 0;
+}
+.review-name { font-size: 14px; font-weight: 600; color: var(--cream); }
+.review-meta { font-size: 11px; color: rgba(242,237,228,0.4); }
+
+.review-tag {
+  display: inline-block; padding: 2px 8px;
+  background: rgba(201,169,110,0.15); border-radius: 10px;
+  font-size: 10px; color: var(--gold); letter-spacing: 0.08em;
+  margin-top: 10px;
+}
+
+/* ══════════════════════════════════════
+   NEWSLETTER
+══════════════════════════════════════ */
+#newsletter {
+  padding: 100px 0;
+  background: var(--cream);
+}
+
+.newsletter-inner {
+  background: var(--green);
+  border-radius: 32px; padding: 80px;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.newsletter-inner::before {
+  content: '숲';
+  position: absolute; bottom: -40px; right: -20px;
+  font-family: 'Playfair Display', serif;
+  font-size: 300px; color: rgba(255,255,255,0.03);
+  pointer-events: none;
+}
+
+.newsletter-inner .section-title { color: var(--cream); margin-bottom: 12px; }
+.newsletter-desc {
+  font-size: 16px; color: rgba(242,237,228,0.65);
+  max-width: 480px; margin: 0 auto 36px;
+  line-height: 1.65;
+}
+.newsletter-form {
+  display: flex; gap: 0; max-width: 480px; margin: 0 auto;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 50px; overflow: hidden;
+  backdrop-filter: blur(8px);
+}
+.newsletter-input {
+  flex: 1; padding: 16px 24px;
+  background: transparent; border: none; outline: none;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 14px; color: var(--cream);
+}
+.newsletter-input::placeholder { color: rgba(242,237,228,0.4); }
+.newsletter-submit {
+  padding: 14px 28px;
+  background: var(--gold);
+  border: none; cursor: pointer;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--dark-green);
+  border-radius: 50px;
+  transition: all 0.3s;
+}
+.newsletter-submit:hover { background: var(--gold-light); }
+
+.newsletter-perks {
+  display: flex; gap: 32px; justify-content: center;
+  margin-top: 32px;
+}
+.perk { font-size: 13px; color: rgba(242,237,228,0.55); }
+.perk span { color: var(--gold); margin-right: 6px; }
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+footer {
+  background: var(--deeper);
+  padding: 80px 0 40px;
+}
+
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px; margin-bottom: 60px;
+}
+
+.footer-brand .nav-logo { color: var(--cream); display: block; margin-bottom: 16px; font-size: 24px; }
+.footer-brand p {
+  font-size: 14px; line-height: 1.75;
+  color: rgba(242,237,228,0.5); max-width: 280px;
+}
+.footer-socials { display: flex; gap: 12px; margin-top: 24px; }
+.social-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; cursor: pointer;
+  transition: all 0.3s;
+}
+.social-btn:hover { background: rgba(201,169,110,0.2); border-color: var(--gold); }
+
+.footer-col h4 {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(242,237,228,0.4); margin-bottom: 20px;
+}
+.footer-links { display: flex; flex-direction: column; gap: 12px; }
+.footer-links a {
+  font-size: 14px; color: rgba(242,237,228,0.65);
+  text-decoration: none; transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--gold); }
+
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+.footer-copy { font-size: 13px; color: rgba(242,237,228,0.3); }
+.footer-badges { display: flex; gap: 12px; }
+.badge {
+  padding: 4px 12px; border-radius: 20px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  font-size: 10px; letter-spacing: 0.08em;
+  color: rgba(242,237,228,0.4); text-transform: uppercase;
+}
+
+/* ══════════════════════════════════════
+   CART TOAST
+══════════════════════════════════════ */
+.cart-toast {
+  position: fixed; bottom: 32px; right: 32px; z-index: 9999;
+  background: var(--green);
+  border: 1px solid rgba(201,169,110,0.4);
+  border-radius: 16px; padding: 18px 24px;
+  display: flex; align-items: center; gap: 14px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  transform: translateY(100px); opacity: 0;
+  transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+.cart-toast.show { transform: translateY(0); opacity: 1; }
+.cart-toast-icon { font-size: 24px; }
+.cart-toast-text { font-size: 14px; color: var(--cream); }
+.cart-toast-text strong { color: var(--gold); }
+
+/* ══════════════════════════════════════
+   FADE-IN ANIMATIONS
+══════════════════════════════════════ */
+.fade-in {
+  opacity: 0; transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+.fade-in-delay-1 { transition-delay: 0.1s; }
+.fade-in-delay-2 { transition-delay: 0.2s; }
+.fade-in-delay-3 { transition-delay: 0.3s; }
+.fade-in-delay-4 { transition-delay: 0.4s; }
+
+/* ══════════════════════════════════════
+   RIBBON / MARQUEE
+══════════════════════════════════════ */
+.ribbon {
+  background: var(--gold);
+  padding: 12px 0; overflow: hidden;
+}
+.ribbon-inner {
+  display: flex; gap: 0;
+  animation: marquee 25s linear infinite;
+  white-space: nowrap;
+}
+.ribbon-item {
+  display: inline-flex; align-items: center; gap: 24px;
+  padding: 0 32px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--dark-green);
+}
+.ribbon-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--dark-green); opacity: 0.4; }
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ══════════════ NAVBAR ══════════════ -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">SOOP <span>숲</span></a>
+  <div class="nav-links">
+    <a href="#collection" class="nav-link">Shop</a>
+    <a href="#ritual" class="nav-link">Ritual</a>
+    <a href="#ingredients" class="nav-link">Ingredients</a>
+    <a href="#brand-story" class="nav-link">Story</a>
+  </div>
+  <button class="nav-cta" onclick="showCart()">🛍 Shop the Forest</button>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="hero">
+  <div class="hero-bg-text">숲</div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Premium Korean Forest Skincare</div>
+    <h1 class="hero-title">SOOP</h1>
+    <p class="hero-subtitle-kr">숲</p>
+    <p class="hero-tagline">
+      From the ancient forests of Korea to your morning ritual — botanical science, formulated to transform.
+    </p>
+    <div class="hero-actions">
+      <a href="#collection" class="btn-primary">Explore the Collection →</a>
+      <a href="#ritual" class="btn-ghost">The 5-Step Ritual</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">11</div>
+        <div class="hero-stat-label">Products</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">5</div>
+        <div class="hero-stat-label">Botanicals</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">K-OEM</div>
+        <div class="hero-stat-label">Formulated</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">0%</div>
+        <div class="hero-stat-label">Parabens</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-products">
+    <div class="hero-glow"></div>
+    <div class="f1" style="margin-bottom:0px;">
+      <div class="pm-bottle"><div class="pm-label">SOOP</div></div>
+    </div>
+    <div class="f2" style="margin-bottom:20px;">
+      <div class="pm-pump" style="transform:scale(1.2); transform-origin:bottom center;"><div class="pm-label">SOOP</div></div>
+    </div>
+    <div class="f3" style="margin-bottom:0px;">
+      <div class="pm-dropper"></div>
+    </div>
+    <div class="f4" style="margin-bottom:12px;">
+      <div class="pm-dropper" style="width:44px; height:140px; background:linear-gradient(145deg,rgba(100,74,62,0.6) 0%,rgba(60,38,30,0.9) 100%);"></div>
+    </div>
+    <div class="f1" style="margin-bottom:0px; animation-delay:0.5s;">
+      <div class="pm-jar"><div class="pm-lid"></div></div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">Scroll</div>
+</section>
+
+<!-- ══════════════ RIBBON ══════════════ -->
+<div class="ribbon">
+  <div class="ribbon-inner">
+    <span class="ribbon-item">Free Shipping on Orders $75+ <span class="ribbon-dot"></span></span>
+    <span class="ribbon-item">Korean OEM Formulated <span class="ribbon-dot"></span></span>
+    <span class="ribbon-item">Cruelty-Free & Clean <span class="ribbon-dot"></span></span>
+    <span class="ribbon-item">1% for Korean Forest Restoration <span class="ribbon-dot"></span></span>
+    <span class="ribbon-item">Clinically Tested in Seoul <span class="ribbon-dot"></span></span>
+    <span class="ribbon-item">Free Shipping on Orders $75+ <span class="ribbon-dot"></span></span>
+    <span class="ribbon-item">Korean OEM Formulated <span class="ribbon-dot"></span></span>
+    <span class="ribbon-item">Cruelty-Free & Clean <span class="ribbon-dot"></span></span>
+    <span class="ribbon-item">1% for Korean Forest Restoration <span class="ribbon-dot"></span></span>
+    <span class="ribbon-item">Clinically Tested in Seoul <span class="ribbon-dot"></span></span>
+  </div>
+</div>
+
+<!-- ══════════════ BRAND STORY ══════════════ -->
+<section id="brand-story">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-visual">
+        <div class="story-bg-circle"></div>
+        <div class="story-products">
+          <div class="f2" style="margin-bottom:0;">
+            <div class="pm-tube" style="height:140px; width:52px;"></div>
+          </div>
+          <div class="f1">
+            <div class="pm-pump" style="transform:scale(1.3); transform-origin:bottom center;"><div class="pm-label">SOOP</div></div>
+          </div>
+          <div class="f3">
+            <div class="pm-dropper"></div>
+          </div>
+          <div class="f4">
+            <div class="pm-jar"><div class="pm-lid"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-text">
+        <div class="section-eyebrow fade-in">Our Story</div>
+        <div class="story-quote">"</div>
+        <h2 class="section-title fade-in">Born from Korea's ancient forests.</h2>
+        <p class="section-lead fade-in fade-in-delay-1">
+          SOOP — meaning <em>forest</em> in Korean — was born from a simple belief: the most powerful skincare comes from the earth itself. Korea's forests, mountains, and tea fields have harbored botanical secrets for centuries.
+        </p>
+        <p class="body-text fade-in fade-in-delay-2" style="font-size:15px; line-height:1.75; color:var(--text-muted); margin-top:16px;">
+          We work with Cosmax and Kolmar Korea — the labs behind the world's most beloved K-beauty formulas — to translate those natural gifts into clinical-grade skincare that genuinely works.
+        </p>
+
+        <div class="story-pillars fade-in fade-in-delay-3">
+          <div class="pillar">
+            <div class="pillar-icon">🌿</div>
+            <div class="pillar-label">Forest-First</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🔬</div>
+            <div class="pillar-label">K-Science</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">♻️</div>
+            <div class="pillar-label">Sustainable</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🐰</div>
+            <div class="pillar-label">Cruelty-Free</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ INGREDIENTS ══════════════ -->
+<section id="ingredients">
+  <div class="container" style="position:relative; z-index:2;">
+    <div class="ingredients-header">
+      <div class="section-eyebrow">Hero Ingredients</div>
+      <h2 class="section-title on-dark">The Forest's Five Gifts</h2>
+      <p class="section-lead">
+        Five potent botanicals sourced from Korea's most pristine landscapes. Each ingredient is backed by decades of traditional use and modern clinical research.
+      </p>
+    </div>
+
+    <div class="ingredient-grid">
+      <div class="ingredient-card fade-in">
+        <span class="ingredient-emoji">🌿</span>
+        <div class="ingredient-name">Centella Asiatica</div>
+        <div class="ingredient-benefit">Heals the skin barrier, calms inflammation, and accelerates cellular renewal. 2,000 years of Korean botanical medicine.</div>
+        <div class="ingredient-origin">Jeju Island</div>
+      </div>
+      <div class="ingredient-card fade-in fade-in-delay-1">
+        <span class="ingredient-emoji">🌾</span>
+        <div class="ingredient-name">Fermented Rice</div>
+        <div class="ingredient-benefit">Unlocks bioavailable amino acids and brightening enzymes through natural fermentation. The ancient geisha luminosity secret.</div>
+        <div class="ingredient-origin">Gyeonggi-do</div>
+      </div>
+      <div class="ingredient-card fade-in fade-in-delay-2">
+        <span class="ingredient-emoji">✨</span>
+        <div class="ingredient-name">Niacinamide B3</div>
+        <div class="ingredient-benefit">Visibly minimizes pores, fades dark spots, and fortifies the moisture barrier. The most studied skincare active ingredient.</div>
+        <div class="ingredient-origin">Clinical Grade</div>
+      </div>
+      <div class="ingredient-card fade-in fade-in-delay-3">
+        <span class="ingredient-emoji">🍵</span>
+        <div class="ingredient-name">Korean Green Tea</div>
+        <div class="ingredient-benefit">EGCG antioxidants neutralize free radicals and fight photo-aging. Harvested from Boseong's misty hillside gardens.</div>
+        <div class="ingredient-origin">Boseong, Korea</div>
+      </div>
+      <div class="ingredient-card fade-in fade-in-delay-4">
+        <span class="ingredient-emoji">🐌</span>
+        <div class="ingredient-name">Snail Mucin</div>
+        <div class="ingredient-benefit">Glycoproteins, hyaluronic acid, and growth factors for unparalleled moisture retention, scar fading, and plumping.</div>
+        <div class="ingredient-origin">K-Beauty Staple</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ COLLECTION ══════════════ -->
+<section id="collection">
+  <div class="container">
+    <div class="collection-header">
+      <div>
+        <div class="section-eyebrow">The Collection</div>
+        <h2 class="section-title">11 Products. One Forest.</h2>
+      </div>
+      <p class="section-lead" style="max-width:320px; font-size:15px;">
+        From first cleanse to last layer — every step of your ritual, perfected.
+      </p>
+    </div>
+
+    <div class="product-grid">
+
+      <!-- Product 1 -->
+      <div class="product-card fade-in">
+        <div class="product-card-visual">
+          <div class="f1" style="transform:scale(1.3); transform-origin:bottom center;">
+            <div class="pm-tube" style="height:130px; width:52px;"></div>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-category">Step 1 · Cleanse</div>
+          <div class="product-name">Forest Cleansing Foam</div>
+          <div class="product-desc">pH 5.5 foaming cleanser. Green tea water base, centella leaf extract. Sulfate-free.</div>
+          <div class="product-footer">
+            <div class="product-price">$28</div>
+            <button class="btn-add" onclick="addToCart(this, 'Forest Cleansing Foam')">+ Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card fade-in fade-in-delay-1">
+        <div class="product-card-visual v2">
+          <div class="f2" style="transform:scale(1.3); transform-origin:bottom center;">
+            <div class="pm-jar" style="width:88px; height:66px;"><div class="pm-lid"></div></div>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-category">Step 1 · Melt</div>
+          <div class="product-name">Birch Cleansing Balm</div>
+          <div class="product-desc">Birch water and jojoba bead melting balm. Removes SPF and long-wear makeup effortlessly.</div>
+          <div class="product-footer">
+            <div class="product-price">$32</div>
+            <button class="btn-add" onclick="addToCart(this, 'Birch Cleansing Balm')">+ Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card fade-in fade-in-delay-2">
+        <div class="product-card-visual v3">
+          <div class="f3" style="transform:scale(1.3); transform-origin:bottom center;">
+            <div class="pm-bottle" style="height:140px; width:62px;"><div class="pm-label">SOOP</div></div>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-category">Step 2 · Prep</div>
+          <div class="product-name">Forest Dew Toner</div>
+          <div class="product-desc">Fermented rice toner with snail filtrate and niacinamide. First-essence style hydration.</div>
+          <div class="product-footer">
+            <div class="product-price">$34</div>
+            <button class="btn-add" onclick="addToCart(this, 'Forest Dew Toner')">+ Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card fade-in fade-in-delay-3">
+        <div class="product-card-visual v4">
+          <div class="f4" style="transform:scale(1.25); transform-origin:bottom center;">
+            <div class="pm-dropper" style="height:140px; width:46px;"></div>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-category">Step 2 · Layer</div>
+          <div class="product-name">Forest Essence</div>
+          <div class="product-desc">Lightweight centella + green tea essence. Preps skin for maximum serum absorption.</div>
+          <div class="product-footer">
+            <div class="product-price">$38</div>
+            <button class="btn-add" onclick="addToCart(this, 'Forest Essence')">+ Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card fade-in">
+        <div class="product-card-visual v5">
+          <div class="f1" style="transform:scale(1.3); transform-origin:bottom center; animation-delay:0.3s;">
+            <div class="pm-dropper" style="height:148px; width:48px;"></div>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-category">Step 3 · Hydrate</div>
+          <div class="product-name">Forest Dew Hydration Serum</div>
+          <div class="product-desc">Triple HA + snail mucin + fermented rice. 72-hour moisture lock. Clinically tested.</div>
+          <div class="product-footer">
+            <div class="product-price">$42</div>
+            <button class="btn-add" onclick="addToCart(this, 'Hydration Serum')">+ Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="product-card fade-in fade-in-delay-1">
+        <div class="product-card-visual v6">
+          <div class="f2" style="transform:scale(1.3); transform-origin:bottom center; animation-delay:0.6s;">
+            <div class="pm-dropper" style="height:148px; width:48px; background:linear-gradient(145deg,rgba(100,74,62,0.65) 0%,rgba(60,38,30,0.92) 100%);"></div>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-category">Step 3 · Renew</div>
+          <div class="product-name">Forest Renew Peptide Serum</div>
+          <div class="product-desc">5-peptide complex + niacinamide. Firms, plumps, minimizes pores and fine lines.</div>
+          <div class="product-footer">
+            <div class="product-price">$54</div>
+            <button class="btn-add" onclick="addToCart(this, 'Peptide Serum')">+ Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 7 -->
+      <div class="product-card fade-in fade-in-delay-2">
+        <div class="product-card-visual v2">
+          <div class="f3" style="transform:scale(1.15); transform-origin:bottom center; animation-delay:0.9s;">
+            <div class="pm-pump" style="height:160px;"><div class="pm-label">SOOP</div></div>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-category">Step 4 · Moisturize</div>
+          <div class="product-name">Forest Barrier Moisturizer</div>
+          <div class="product-desc">Ceramide-rich cream with bakuchiol and birch water. Rich but non-greasy finish.</div>
+          <div class="product-footer">
+            <div class="product-price">$48</div>
+            <button class="btn-add" onclick="addToCart(this, 'Forest Moisturizer')">+ Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 8 -->
+      <div class="product-card fade-in fade-in-delay-3">
+        <div class="product-card-visual v3">
+          <div class="f4" style="transform:scale(1.3); transform-origin:bottom center; animation-delay:1.2s;">
+            <div class="pm-tube" style="height:100px; width:46px;"></div>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-category">Eye Care</div>
+          <div class="product-name">Forest Eye Repair Cream</div>
+          <div class="product-desc">Caffeine + copper peptide + ginseng. Depuffs, brightens, and firms the under-eye area.</div>
+          <div class="product-footer">
+            <div class="product-price">$38</div>
+            <button class="btn-add" onclick="addToCart(this, 'Eye Repair Cream')">+ Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 9 -->
+      <div class="product-card fade-in" style="grid-column:span 1;">
+        <div class="product-card-visual v5">
+          <div class="f1" style="transform:scale(1.3); transform-origin:bottom center; animation-delay:0.4s;">
+            <div class="pm-tube" style="height:115px; width:50px; background:linear-gradient(145deg,#8aaa78,#5a7a4e);"></div>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-category">Step 5 · Protect</div>
+          <div class="product-name">Forest Guard SPF50+ PA++++</div>
+          <div class="product-desc">Lightweight broad-spectrum UV. No white cast, green tea + zinc oxide formula.</div>
+          <div class="product-footer">
+            <div class="product-price">$36</div>
+            <button class="btn-add" onclick="addToCart(this, 'Forest Guard SPF50+')">+ Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 10 -->
+      <div class="product-card fade-in fade-in-delay-1">
+        <div class="product-card-visual v4">
+          <div class="f2" style="transform:scale(1.25); transform-origin:bottom center; animation-delay:0.7s;">
+            <div class="pm-jar" style="width:92px; height:66px;"><div class="pm-lid"></div></div>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-category">PM Ritual</div>
+          <div class="product-name">Night Forest Sleeping Mask</div>
+          <div class="product-desc">Overnight ginseng + honey + snail filtrate mask. Wake up with plumped, glowing skin.</div>
+          <div class="product-footer">
+            <div class="product-price">$44</div>
+            <button class="btn-add" onclick="addToCart(this, 'Night Sleeping Mask')">+ Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 11 -->
+      <div class="product-card fade-in fade-in-delay-2" style="grid-column:span 2;">
+        <div class="product-card-visual v6" style="height:220px;">
+          <div style="display:flex; gap:12px; align-items:flex-end; padding-bottom:16px;">
+            <div class="f3">
+              <div style="width:88px; height:112px; background:linear-gradient(145deg,#4a6a58,#2D4A3E); border-radius:10px; box-shadow:4px 8px 20px rgba(0,0,0,0.4); display:flex;align-items:center;justify-content:center; overflow:hidden; position:relative;">
+                <div style="position:absolute;inset:6px;border:1px solid rgba(255,255,255,0.1);border-radius:6px;"></div>
+                <span style="font-size:9px;letter-spacing:0.1em;color:rgba(242,237,228,0.5);text-transform:uppercase;writing-mode:vertical-rl;">SOOP Sheet</span>
+              </div>
+            </div>
+            <div class="f1">
+              <div style="width:88px; height:112px; background:linear-gradient(145deg,#3a5a48,#1D3A2E); border-radius:10px; box-shadow:4px 8px 20px rgba(0,0,0,0.5); display:flex;align-items:center;justify-content:center; overflow:hidden; position:relative;">
+                <div style="position:absolute;inset:6px;border:1px solid rgba(255,255,255,0.1);border-radius:6px;"></div>
+                <span style="font-size:9px;letter-spacing:0.1em;color:rgba(242,237,228,0.5);text-transform:uppercase;writing-mode:vertical-rl;">SOOP Sheet</span>
+              </div>
+            </div>
+            <div class="f2">
+              <div style="width:88px; height:112px; background:linear-gradient(145deg,#52704a,#2D4A26); border-radius:10px; box-shadow:4px 8px 20px rgba(0,0,0,0.5); display:flex;align-items:center;justify-content:center; overflow:hidden; position:relative;">
+                <div style="position:absolute;inset:6px;border:1px solid rgba(255,255,255,0.1);border-radius:6px;"></div>
+                <span style="font-size:9px;letter-spacing:0.1em;color:rgba(242,237,228,0.5);text-transform:uppercase;writing-mode:vertical-rl;">SOOP Sheet</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-category">Weekly Treat</div>
+          <div class="product-name">Forest Sheet Mask Set (5-Pack)</div>
+          <div class="product-desc">Five biodegradable cotton masks, each saturated with centella + green tea essence. Available in: Brightening, Hydrating, Calming, Firming & Barrier Repair variants.</div>
+          <div class="product-footer">
+            <div class="product-price">$22</div>
+            <button class="btn-add" onclick="addToCart(this, 'Forest Sheet Masks 5-Pack')">+ Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /product-grid -->
+  </div>
+</section>
+
+<!-- ══════════════ RITUAL ══════════════ -->
+<section id="ritual">
+  <div class="container">
+    <div class="ritual-header">
+      <div class="section-eyebrow">The Korean Skincare System</div>
+      <h2 class="section-title">The 5-Step SOOP Ritual</h2>
+      <p class="section-lead" style="margin:0 auto; text-align:center;">
+        Korean skincare isn't a chore — it's a daily ceremony. Each step builds on the last, working in concert to transform your skin over time.
+      </p>
+    </div>
+
+    <div class="ritual-steps">
+      <div class="ritual-step fade-in">
+        <div class="step-num">1</div>
+        <div class="step-title">Cleanse</div>
+        <div class="step-product">Forest Foam + Birch Balm</div>
+        <div class="step-desc">Double cleanse — oil balm first to dissolve SPF and makeup, then foam to purify. The Korean ritual's non-negotiable foundation.</div>
+        <div class="step-visual">
+          <div class="pm-tube" style="height:72px; width:36px; transform:scale(0.9);"></div>
+        </div>
+      </div>
+      <div class="ritual-step fade-in fade-in-delay-1">
+        <div class="step-num">2</div>
+        <div class="step-title">Prep & Tone</div>
+        <div class="step-product">Dew Toner + Essence</div>
+        <div class="step-desc">Pat — never rub — the toner and essence into skin. This "7-skin method" prep multiplies the effect of every product that follows.</div>
+        <div class="step-visual">
+          <div class="pm-bottle" style="height:88px; width:44px;"><div class="pm-label">SOOP</div></div>
+        </div>
+      </div>
+      <div class="ritual-step fade-in fade-in-delay-2">
+        <div class="step-num">3</div>
+        <div class="step-title">Treat</div>
+        <div class="step-product">Hydration or Peptide Serum</div>
+        <div class="step-desc">Your targeted actives. Layer Hydration Serum for plumping, Peptide Serum for anti-aging, or both for maximum results.</div>
+        <div class="step-visual">
+          <div class="pm-dropper" style="height:88px; width:36px;"></div>
+        </div>
+      </div>
+      <div class="ritual-step fade-in fade-in-delay-3">
+        <div class="step-num">4</div>
+        <div class="step-title">Moisturize</div>
+        <div class="step-product">Barrier Moisturizer + Eye Cream</div>
+        <div class="step-desc">Seal everything in with ceramide-rich moisturizer. Tap eye cream gently with ring finger — never drag the delicate under-eye skin.</div>
+        <div class="step-visual">
+          <div class="pm-pump" style="height:88px; width:44px;"><div class="pm-label">SOOP</div></div>
+        </div>
+      </div>
+      <div class="ritual-step fade-in fade-in-delay-4">
+        <div class="step-num">5</div>
+        <div class="step-title">Protect</div>
+        <div class="step-product">Forest Guard SPF50+</div>
+        <div class="step-desc">The most important step, full stop. Korean SPF formulas are years ahead — Forest Guard disappears into skin with zero white cast.</div>
+        <div class="step-visual">
+          <div class="pm-tube" style="height:72px; width:36px; background:linear-gradient(145deg,#8aaa78,#5a7a4e);"></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:60px;">
+      <a href="#collection" class="btn-primary" style="background:var(--green); color:var(--cream); box-shadow:0 8px 32px rgba(45,74,62,0.3);">Shop the Full Ritual →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ REVIEWS ══════════════ -->
+<section id="reviews">
+  <div class="container">
+    <div class="reviews-header">
+      <div class="section-eyebrow">What They're Saying</div>
+      <h2 class="section-title">The Forest Speaks.</h2>
+      <p class="section-lead">
+        Real results from real skin. No filters, no actors — just 11 products doing exactly what they promise.
+      </p>
+    </div>
+
+    <div class="reviews-grid">
+
+      <!-- Featured Review -->
+      <div class="review-card featured fade-in">
+        <div class="stars">★★★★★</div>
+        <div class="review-featured-text">
+          "I've tried every K-beauty brand on the market and SOOP is genuinely different. The Peptide Serum replaced three products from my old routine. My dermatologist actually asked what I changed — that's how I know it's working."
+        </div>
+        <div class="review-author">
+          <div class="review-avatar">M</div>
+          <div>
+            <div class="review-name">Madison K.</div>
+            <div class="review-meta">Verified Purchase · Peptide Serum · Chicago, IL</div>
+          </div>
+        </div>
+        <div class="review-tag">⭐ Top Review</div>
+      </div>
+
+      <!-- Review 2 -->
+      <div class="review-card fade-in fade-in-delay-1">
+        <div class="stars">★★★★★</div>
+        <div class="review-text">
+          "The Hydration Serum is insane. I live in Colorado where the air is brutally dry and my skin has never felt this plump. It's like a glass of water for my face."
+        </div>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#8a6a5a,#5a3a2e);">S</div>
+          <div>
+            <div class="review-name">Sophie R.</div>
+            <div class="review-meta">Verified · Hydration Serum · Denver, CO</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 3 -->
+      <div class="review-card fade-in fade-in-delay-2">
+        <div class="stars">★★★★★</div>
+        <div class="review-text">
+          "Forest Guard SPF is a revelation. As a Black woman, I've never found a sunscreen that doesn't leave a cast. This one disappears completely. I'm obsessed."
+        </div>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#4a3a6a,#2a1a4e);">A</div>
+          <div>
+            <div class="review-name">Amara J.</div>
+            <div class="review-meta">Verified · Forest Guard SPF50+ · Atlanta, GA</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 4 -->
+      <div class="review-card fade-in fade-in-delay-3">
+        <div class="stars">★★★★★</div>
+        <div class="review-text">
+          "Sheet masks are the best I've found outside of Seoul. I've been to Korea three times and these legitimately rival anything I bought there."
+        </div>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#5a7a4e,#2a4a1e);">J</div>
+          <div>
+            <div class="review-name">Jin H.</div>
+            <div class="review-meta">Verified · Sheet Masks · San Francisco, CA</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 5 -->
+      <div class="review-card fade-in">
+        <div class="stars">★★★★★</div>
+        <div class="review-text">
+          "I bought the full ritual bundle and this is my first time sticking to a skincare routine for more than 2 weeks. The products actually feel luxurious."
+        </div>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#6a5a3a,#3a3020);">C</div>
+          <div>
+            <div class="review-name">Clara M.</div>
+            <div class="review-meta">Verified · Full Ritual Bundle · Austin, TX</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 6 -->
+      <div class="review-card fade-in fade-in-delay-1">
+        <div class="stars">★★★★★</div>
+        <div class="review-text">
+          "The Birch Balm is my new obsession. It melts everything off including waterproof mascara, and my skin feels like velvet afterwards. Zero irritation for my rosacea."
+        </div>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#7a4a4a,#4a2a2a);">L</div>
+          <div>
+            <div class="review-name">Laura B.</div>
+            <div class="review-meta">Verified · Birch Cleansing Balm · Portland, OR</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 7 -->
+      <div class="review-card fade-in fade-in-delay-2">
+        <div class="stars">★★★★☆</div>
+        <div class="review-text">
+          "The moisturizer texture is perfect — rich without being heavy. My skin barrier has visibly improved in four weeks. Would love a fragrance-free option too."
+        </div>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#4a5a7a,#2a3a5a);">T</div>
+          <div>
+            <div class="review-name">Taylor N.</div>
+            <div class="review-meta">Verified · Barrier Moisturizer · New York, NY</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 8 -->
+      <div class="review-card fade-in fade-in-delay-3">
+        <div class="stars">★★★★★</div>
+        <div class="review-text">
+          "Eye cream actually reduced my dark circles in 3 weeks. I've tried La Mer, Tatcha, everything. SOOP's caffeine-peptide combo works better and costs less."
+        </div>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#5a7a6a,#2a4a3a);">R</div>
+          <div>
+            <div class="review-name">Rachel S.</div>
+            <div class="review-meta">Verified · Eye Repair Cream · Seattle, WA</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /reviews-grid -->
+
+    <div style="text-align:center; margin-top:48px; display:flex; gap:40px; justify-content:center; align-items:center;">
+      <div style="text-align:center;">
+        <div style="font-family:'Playfair Display',serif; font-size:56px; color:var(--gold); font-weight:700; line-height:1;">4.9</div>
+        <div style="font-size:14px; color:rgba(242,237,228,0.5); letter-spacing:0.08em;">Average Rating</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Playfair Display',serif; font-size:56px; color:var(--cream); font-weight:700; line-height:1;">2.4K</div>
+        <div style="font-size:14px; color:rgba(242,237,228,0.5); letter-spacing:0.08em;">Verified Reviews</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Playfair Display',serif; font-size:56px; color:var(--light-moss); font-weight:700; line-height:1;">94%</div>
+        <div style="font-size:14px; color:rgba(242,237,228,0.5); letter-spacing:0.08em;">Would Repurchase</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ NEWSLETTER ══════════════ -->
+<section id="newsletter">
+  <div class="container">
+    <div class="newsletter-inner">
+      <div class="section-eyebrow">Join the Forest</div>
+      <h2 class="section-title" style="color:var(--cream);">Get 15% Off Your First Order</h2>
+      <p class="newsletter-desc">
+        Skincare tips from Seoul, restocking alerts, and exclusive offers — delivered to your inbox. No spam, just forest wisdom.
+      </p>
+      <form class="newsletter-form" onsubmit="handleSignup(event)">
+        <input class="newsletter-input" type="email" placeholder="your@email.com" required>
+        <button class="newsletter-submit" type="submit">Get 15% Off</button>
+      </form>
+      <div class="newsletter-perks">
+        <div class="perk"><span>✓</span>15% discount code, instantly</div>
+        <div class="perk"><span>✓</span>Early access to new drops</div>
+        <div class="perk"><span>✓</span>Unsubscribe anytime</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">SOOP <span style="color:var(--gold);">숲</span></a>
+        <p>Premium Korean forest skincare. Formulated with Cosmax and Kolmar Korea. Cruelty-free, clean, and built to genuinely transform your skin.</p>
+        <div class="footer-socials">
+          <div class="social-btn">📸</div>
+          <div class="social-btn">🎵</div>
+          <div class="social-btn">📌</div>
+          <div class="social-btn">▶️</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <div class="footer-links">
+          <a href="#collection">All Products</a>
+          <a href="#ritual">The Ritual Bundle</a>
+          <a href="#collection">Serums</a>
+          <a href="#collection">Moisturizers</a>
+          <a href="#collection">Sheet Masks</a>
+          <a href="#collection">Sunscreen</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <div class="footer-links">
+          <a href="#brand-story">Our Story</a>
+          <a href="#ingredients">Ingredients</a>
+          <a href="#ritual">5-Step Ritual</a>
+          <a href="#">K-Beauty Guide</a>
+          <a href="#">Sustainability</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <div class="footer-links">
+          <a href="#">FAQ</a>
+          <a href="#">Shipping & Returns</a>
+          <a href="#">Contact Us</a>
+          <a href="#">Wholesale</a>
+          <a href="#">Press</a>
+          <a href="#">Affiliates</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 SOOP 숲. All rights reserved. | hello@soopskin.com</div>
+      <div class="footer-badges">
+        <div class="badge">🐰 Cruelty-Free</div>
+        <div class="badge">🌱 Clean</div>
+        <div class="badge">♻️ Sustainable</div>
+        <div class="badge">🇰🇷 K-OEM</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Cart Toast -->
+<div class="cart-toast" id="cart-toast">
+  <div class="cart-toast-icon">🛍</div>
+  <div class="cart-toast-text">
+    <strong id="toast-product-name"></strong> added to your bag!
+  </div>
+</div>
+
+<script>
+  // ── Navbar scroll ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 80);
+  });
+
+  // ── Fade-in observer ──
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  fadeEls.forEach(el => observer.observe(el));
+
+  // ── Add to cart ──
+  let toastTimer;
+  function addToCart(btn, productName) {
+    btn.textContent = '✓ Added!';
+    btn.classList.add('added');
+    setTimeout(() => {
+      btn.textContent = '+ Add to Bag';
+      btn.classList.remove('added');
+    }, 2000);
+
+    const toast = document.getElementById('cart-toast');
+    const name = document.getElementById('toast-product-name');
+    name.textContent = productName;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+  }
+
+  function showCart() {
+    const toast = document.getElementById('cart-toast');
+    const name = document.getElementById('toast-product-name');
+    name.textContent = 'Shop the full collection below';
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+    document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ── Newsletter ──
+  function handleSignup(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.newsletter-submit');
+    btn.textContent = '🌿 Welcome to the Forest!';
+    btn.style.background = '#7A8C6E';
+    btn.style.color = 'white';
+    e.target.querySelector('.newsletter-input').value = '';
+    setTimeout(() => {
+      btn.textContent = 'Get 15% Off';
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 4000);
+  }
+</script>
+</body>
+</html>

@@ -496,6 +496,135 @@
     font-size: 24px; margin-bottom: 12px;
   }
 
+  /* ══════════════════════════════════════
+     RESPONSIVE — Below 1280px
+  ══════════════════════════════════════ */
+  @media (max-width: 1279px) {
+    .grid-4 { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .product-showcase { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  }
+
+  /* ══════════════════════════════════════
+     RESPONSIVE — Below 1024px (Tablet)
+  ══════════════════════════════════════ */
+  @media (max-width: 1023px) {
+    .slide { padding: 50px 40px 80px; }
+    .grid-3 { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .product-showcase { grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 100%; }
+    .bar-chart { height: 160px; gap: 16px; }
+    .bar-value { font-size: 12px; }
+    h2.slide-title { font-size: clamp(28px, 4vw, 48px); }
+    .timeline { max-width: 100%; }
+  }
+
+  /* ══════════════════════════════════════
+     RESPONSIVE — Below 768px (Mobile)
+  ══════════════════════════════════════ */
+  @media (max-width: 767px) {
+    /* Slide layout: allow vertical scroll within each slide */
+    .slide {
+      padding: 60px 16px 80px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+    /* Cover and closing slides stay centered */
+    #s1 { align-items: center; justify-content: center; text-align: center; }
+    .closing-bg { align-items: center; justify-content: center; }
+
+    /* Nav buttons: smaller, hug the edges */
+    .nav-btn { width: 44px; height: 44px; font-size: 18px; }
+    .nav-btn.prev-btn { left: 6px; }
+    .nav-btn.next-btn { right: 6px; }
+    .slide-label { top: 14px; right: 12px; font-size: 10px; }
+    .scroll-hint { display: none; }
+
+    /* Typography */
+    h1.hero-title { font-size: clamp(48px, 12vw, 80px); }
+    h2.slide-title { font-size: clamp(22px, 6vw, 36px); margin-bottom: 14px; }
+    p.lead { font-size: 15px; max-width: 100%; }
+    p.body-text { font-size: 13px; }
+    .eyebrow { font-size: 10px; letter-spacing: 0.18em; }
+    .stat-number { font-size: 36px; }
+    .stat-label { font-size: 11px; }
+
+    /* Grids collapse to 1 column; grid-4 goes 2 col */
+    .grid-2 { grid-template-columns: 1fr !important; gap: 16px !important; }
+    .grid-3 { grid-template-columns: 1fr !important; gap: 14px !important; }
+    .grid-4 { grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; }
+    .full-width { max-width: 100%; }
+
+    /* Cards */
+    .card { padding: 20px 16px; }
+    .card-sm { padding: 14px 16px; min-width: auto !important; }
+    .mfg-card { padding: 20px 16px; }
+
+    /* Product showcase: 2-col grid */
+    .product-showcase {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      max-width: 100%;
+    }
+    .product-card { padding: 12px 8px; gap: 8px; }
+    .product-card .product-name { font-size: 9px; }
+    /* Smaller product mockups in showcase */
+    .product-showcase .product-bottle { width: 44px; height: 86px; }
+    .product-showcase .product-bottle::before { width: 14px; height: 16px; top: -14px; }
+    .product-showcase .product-pump { width: 50px; height: 110px; }
+    .product-showcase .product-pump::before { top: -24px; }
+    .product-showcase .product-pump::after { top: -26px; }
+    .product-showcase .product-dropper { width: 34px; height: 108px; }
+    .product-showcase .product-dropper::before { top: -18px; }
+    .product-showcase .product-tube { width: 36px; height: 90px; }
+    .product-showcase .product-jar { width: 70px; height: 50px; }
+    .product-showcase .product-sachet { width: 68px; height: 86px; }
+
+    /* Bar chart: compressed */
+    .bar-chart {
+      height: 120px;
+      gap: 10px;
+      padding: 0 4px;
+    }
+    .bar-value { font-size: 10px; }
+    .bar-label { font-size: 9px; }
+
+    /* Timeline */
+    .timeline { max-width: 100%; }
+    .timeline-item { gap: 14px; padding: 14px 0; }
+    .timeline-dot { width: 32px; height: 32px; font-size: 11px; flex-shrink: 0; }
+
+    /* Ingredient badges */
+    .ingredient-badge { gap: 10px; padding: 12px; }
+    .ingredient-icon { width: 36px; height: 36px; font-size: 16px; }
+
+    /* Hero products on cover */
+    .hero-products { gap: 10px; padding: 10px; }
+    #s1 .bar { height: 32px; margin: 16px auto; }
+    #s1 .korean { font-size: 120px; }
+    #s2 .quote-mark { font-size: 72px; }
+
+    /* Closing slide: stack cards vertically */
+    .closing-bg .card-sm { min-width: 140px !important; }
+  }
+
+  /* ══════════════════════════════════════
+     RESPONSIVE — Below 480px (Small Mobile)
+  ══════════════════════════════════════ */
+  @media (max-width: 479px) {
+    .slide { padding: 56px 12px 72px; }
+    .nav-btn { width: 40px; height: 40px; font-size: 16px; }
+    h2.slide-title { font-size: clamp(20px, 5.5vw, 30px); }
+    h1.hero-title { font-size: clamp(44px, 11vw, 70px); }
+    .grid-4 { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+    .product-showcase { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .product-card { padding: 10px 8px; }
+    .bar-chart { height: 100px; gap: 8px; }
+    .stat-number { font-size: 28px; }
+    .card { padding: 16px 12px; }
+    .ingredient-badge { flex-wrap: nowrap; }
+  }
+
 </style>
 </head>
 <body>

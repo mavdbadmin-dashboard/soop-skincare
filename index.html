@@ -820,6 +820,208 @@ footer {
   100% { transform: translateX(-50%); }
 }
 
+
+/* ══════════════════════════════════════
+   HAMBURGER MENU
+══════════════════════════════════════ */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 10px;
+  min-width: 44px; min-height: 44px;
+  z-index: 1001;
+}
+.hamburger span {
+  display: block;
+  width: 22px; height: 2px;
+  background: var(--green);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+nav.scrolled .hamburger span { background: var(--cream); }
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.mobile-nav {
+  display: none;
+  position: fixed;
+  top: 72px; left: 0; right: 0;
+  background: rgba(242,237,228,0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  flex-direction: column;
+  padding: 8px 20px 24px;
+  z-index: 998;
+  border-bottom: 1px solid rgba(45,74,62,0.1);
+  box-shadow: 0 8px 32px rgba(45,74,62,0.1);
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav .nav-link {
+  display: flex; align-items: center;
+  font-size: 16px;
+  min-height: 52px;
+  border-bottom: 1px solid rgba(45,74,62,0.08);
+  color: var(--green);
+  padding: 0;
+}
+.mobile-nav .nav-cta {
+  display: inline-flex;
+  margin-top: 16px;
+  justify-content: center;
+  min-height: 48px;
+  font-size: 14px;
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE — Below 1280px
+══════════════════════════════════════ */
+@media (max-width: 1279px) {
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+  .product-grid .product-card { grid-column: span 1 !important; }
+  .ingredient-grid { grid-template-columns: repeat(4, 1fr); }
+  .reviews-grid { grid-template-columns: repeat(3, 1fr); }
+  .review-card.featured { grid-column: span 2; }
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE — Below 1024px (Tablet)
+══════════════════════════════════════ */
+@media (max-width: 1023px) {
+  nav { padding: 0 32px; }
+  .container { padding: 0 32px; }
+  #hero { padding: 100px 32px 72px; }
+  .ingredient-grid { grid-template-columns: repeat(3, 1fr); }
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .ritual-steps { grid-template-columns: repeat(3, 1fr); gap: 32px 16px; }
+  .ritual-steps::before { display: none; }
+  .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+  .review-card.featured { grid-column: span 2; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  #brand-story, #ingredients, #collection,
+  #ritual, #reviews, #newsletter { padding: 80px 0; }
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE — Below 768px (Mobile)
+══════════════════════════════════════ */
+@media (max-width: 767px) {
+  /* Nav */
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .nav-cta { display: none; }
+  .hamburger { display: flex; }
+
+  /* Hero */
+  #hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 96px 20px 56px;
+    min-height: 100svh;
+  }
+  .hero-bg-text { font-size: 120px; }
+  .hero-content { max-width: 100%; }
+  .hero-tagline { max-width: 100%; font-size: 15px; }
+  .hero-actions { flex-direction: column; gap: 12px; width: 100%; }
+  .btn-primary { width: 100%; justify-content: center; min-height: 52px; }
+  .btn-ghost { width: 100%; justify-content: center; min-height: 52px; }
+  .hero-products { display: none; }
+  .hero-stats { flex-wrap: wrap; gap: 20px; margin-top: 32px; padding-top: 24px; }
+  .hero-stat-num { font-size: 26px; }
+
+  /* Container */
+  .container { padding: 0 20px; }
+
+  /* Section padding */
+  #brand-story, #ingredients, #collection,
+  #ritual, #reviews, #newsletter { padding: 64px 0; }
+
+  /* Brand story */
+  .story-grid { grid-template-columns: 1fr; gap: 40px; }
+  .story-visual { height: 280px; }
+  .story-bg-circle { width: 240px; height: 240px; }
+  .story-products { gap: 12px; }
+
+  /* Ingredients */
+  .ingredients-header { margin-bottom: 40px; }
+  .ingredient-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .ingredient-card { padding: 24px 16px; }
+  .ingredient-emoji { font-size: 36px; }
+
+  /* Collection */
+  .collection-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .product-grid { grid-template-columns: 1fr; gap: 20px; }
+  .product-grid .product-card { grid-column: span 1 !important; }
+  .product-card-visual { height: 180px; }
+
+  /* Ritual */
+  .ritual-header { margin-bottom: 48px; }
+  .ritual-steps { grid-template-columns: 1fr; gap: 36px; }
+  .ritual-steps::before { display: none; }
+
+  /* Reviews */
+  .reviews-header { margin-bottom: 40px; }
+  .reviews-grid { grid-template-columns: 1fr; gap: 16px; }
+  .review-card.featured { grid-column: span 1; }
+
+  /* Newsletter */
+  .newsletter-inner { padding: 48px 24px; border-radius: 20px; }
+  .newsletter-form {
+    flex-direction: column;
+    background: none; border: none;
+    border-radius: 0; overflow: visible;
+    gap: 12px;
+  }
+  .newsletter-input {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50px;
+    min-height: 48px;
+    color: var(--cream);
+  }
+  .newsletter-submit { border-radius: 50px; min-height: 48px; }
+  .newsletter-perks { flex-direction: column; gap: 10px; align-items: center; }
+
+  /* Footer */
+  .footer-grid { grid-template-columns: 1fr; gap: 36px; margin-bottom: 40px; }
+  .footer-bottom { flex-direction: column; gap: 16px; }
+  .footer-badges { flex-wrap: wrap; }
+
+  /* Cart toast */
+  .cart-toast { left: 16px; right: 16px; bottom: 16px; }
+
+  /* Touch targets */
+  .btn-add { min-height: 44px; }
+  .social-btn { width: 48px; height: 48px; }
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE — Below 480px (Small Mobile)
+══════════════════════════════════════ */
+@media (max-width: 479px) {
+  .hero-bg-text { font-size: 80px; }
+  .ingredient-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 16px 24px; }
+  .newsletter-inner { padding: 40px 16px; }
+  .pillar { padding: 20px 12px; }
+  .hero-title { font-size: clamp(52px, 14vw, 80px); }
+  .reviews-grid > div[style*="display:flex"] {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -827,14 +1029,24 @@ footer {
 <!-- ══════════════ NAVBAR ══════════════ -->
 <nav id="navbar">
   <a href="#" class="nav-logo">SOOP <span>숲</span></a>
-  <div class="nav-links">
+  <div class="nav-links" id="nav-links">
     <a href="#collection" class="nav-link">Shop</a>
     <a href="#ritual" class="nav-link">Ritual</a>
     <a href="#ingredients" class="nav-link">Ingredients</a>
     <a href="#brand-story" class="nav-link">Story</a>
   </div>
   <button class="nav-cta" onclick="showCart()">🛍 Shop the Forest</button>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#collection" class="nav-link" onclick="closeMenu()">Shop</a>
+  <a href="#ritual" class="nav-link" onclick="closeMenu()">Ritual</a>
+  <a href="#ingredients" class="nav-link" onclick="closeMenu()">Ingredients</a>
+  <a href="#brand-story" class="nav-link" onclick="closeMenu()">Story</a>
+  <button class="nav-cta" onclick="showCart(); closeMenu();">🛍 Shop the Forest</button>
+</div>
 
 <!-- ══════════════ HERO ══════════════ -->
 <section id="hero">
@@ -1554,6 +1766,27 @@ footer {
 </div>
 
 <script>
+  // ── Hamburger menu ──
+  function toggleMenu() {
+    const burger = document.getElementById('hamburger');
+    const mNav = document.getElementById('mobile-nav');
+    burger.classList.toggle('open');
+    mNav.classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('hamburger').classList.remove('open');
+    document.getElementById('mobile-nav').classList.remove('open');
+  }
+  // Close mobile nav when clicking outside
+  document.addEventListener('click', function(e) {
+    const burger = document.getElementById('hamburger');
+    const mNav = document.getElementById('mobile-nav');
+    if (mNav.classList.contains('open') &&
+        !mNav.contains(e.target) && !burger.contains(e.target)) {
+      closeMenu();
+    }
+  });
+
   // ── Navbar scroll ──
   const navbar = document.getElementById('navbar');
   window.addEventListener('scroll', () => {

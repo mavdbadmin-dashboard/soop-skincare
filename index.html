@@ -10,16 +10,16 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --green: #2D4A3E;
+  --primary: #3D2B1F;
   --cream: #F2EDE4;
-  --moss: #7A8C6E;
-  --light-moss: #A8BA9A;
-  --dark-green: #1a2e26;
+  --rose: #D4A5A5;
+  --blush: #E8C4C4;
+  --dark: #2a1f18;
   --deeper: #0e1d16;
   --gold: #C9A96E;
   --gold-light: #e0c18a;
   --white: #FFFFFF;
-  --text-dark: #1a2e26;
+  --text-dark: #2a1f18;
   --text-muted: #6a7a6a;
 }
 
@@ -87,7 +87,7 @@ nav.scrolled .nav-cta { background: var(--gold); color: var(--dark-green); }
   position: relative;
   min-height: 100vh;
   display: flex; align-items: center;
-  background: radial-gradient(ellipse at 20% 50%, #1a3328 0%, #0d1f19 60%, #080f0c 100%);
+  background: radial-gradient(ellipse at 20% 50%, #1a3328 0%, #1a1210 60%, #120e0c 100%);
   overflow: hidden;
   padding: 120px 80px 80px;
 }
@@ -210,14 +210,14 @@ nav.scrolled .nav-cta { background: var(--gold); color: var(--dark-green); }
 .pm-bottle {
   position: relative;
   width: 64px; height: 148px;
-  background: linear-gradient(145deg, #3a5a4a 0%, #2D4A3E 45%, #1a3028 100%);
+  background: linear-gradient(145deg, #8B6B6B 0%, #3D2B1F 45%, #2a1f18 100%);
   border-radius: 8px 8px 14px 14px;
   box-shadow: 6px 12px 36px rgba(0,0,0,0.6), inset 2px 0 8px rgba(255,255,255,0.07), inset -1px 0 4px rgba(0,0,0,0.3);
 }
 .pm-bottle::before {
   content: ''; position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
   width: 20px; height: 24px;
-  background: linear-gradient(to bottom, #5a7a68, #2D4A3E);
+  background: linear-gradient(to bottom, #C4A5A5, #3D2B1F);
   border-radius: 4px 4px 0 0;
 }
 .pm-bottle .pm-label {
@@ -233,21 +233,21 @@ nav.scrolled .nav-cta { background: var(--gold); color: var(--dark-green); }
 .pm-pump {
   position: relative;
   width: 72px; height: 172px;
-  background: linear-gradient(145deg, #3f6052 0%, #2D4A3E 100%);
+  background: linear-gradient(145deg, #3f6052 0%, #3D2B1F 100%);
   border-radius: 10px 10px 16px 16px;
   box-shadow: 8px 14px 40px rgba(0,0,0,0.65), inset 3px 0 10px rgba(255,255,255,0.07);
 }
 .pm-pump::before {
   content: ''; position: absolute; top: -32px; left: 50%; transform: translateX(-50%);
   width: 10px; height: 36px;
-  background: linear-gradient(to bottom, #8aaa78, #3D6050);
+  background: linear-gradient(to bottom, #C4B5D0, #3D6050);
   border-radius: 5px 5px 0 0;
 }
 .pm-pump::after {
   content: ''; position: absolute; top: -34px; left: 50%;
   transform: translateX(-50%) rotate(-90deg);
   width: 24px; height: 10px;
-  background: #7A8C6E; border-radius: 5px;
+  background: #D4A5A5; border-radius: 5px;
 }
 .pm-pump .pm-label {
   position: absolute; top: 15%; left: 8%; right: 8%; bottom: 15%;
@@ -271,34 +271,34 @@ nav.scrolled .nav-cta { background: var(--gold); color: var(--dark-green); }
 .pm-dropper::before {
   content: ''; position: absolute; top: -26px; left: 50%; transform: translateX(-50%);
   width: 14px; height: 30px;
-  background: linear-gradient(to bottom, #7A8C6E, #2D4A3E);
+  background: linear-gradient(to bottom, #D4A5A5, #3D2B1F);
   border-radius: 20px 20px 0 0;
 }
 
 .pm-jar {
   position: relative;
   width: 96px; height: 68px;
-  background: linear-gradient(145deg, #4a6a58 0%, #2D4A3E 55%, #1e3630 100%);
+  background: linear-gradient(145deg, #A88888 0%, #3D2B1F 55%, #2a1f18 100%);
   border-radius: 8px 8px 48% 48% / 8px 8px 20px 20px;
   box-shadow: 6px 10px 28px rgba(0,0,0,0.6), inset 2px 0 8px rgba(255,255,255,0.07);
 }
 .pm-jar .pm-lid {
   position: absolute; top: -13px; left: 4px; right: 4px; height: 18px;
-  background: linear-gradient(to bottom, #5a8068, #2D4A3E);
+  background: linear-gradient(to bottom, #5a8068, #3D2B1F);
   border-radius: 6px 6px 0 0;
 }
 
 .pm-tube {
   position: relative;
   width: 48px; height: 128px;
-  background: linear-gradient(145deg, #8aaa78 0%, #7A8C6E 50%, #5a6e52 100%);
+  background: linear-gradient(145deg, #C4B5D0 0%, #D4A5A5 50%, #9A7A9A 100%);
   border-radius: 8px 8px 20px 20px;
   box-shadow: 5px 10px 24px rgba(0,0,0,0.5), inset 2px 0 6px rgba(255,255,255,0.1);
 }
 .pm-tube::before {
   content: ''; position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
   width: 16px; height: 14px;
-  background: linear-gradient(to bottom, #2D4A3E, #1a3028);
+  background: linear-gradient(to bottom, #3D2B1F, #2a1f18);
   border-radius: 3px 3px 0 0;
 }
 
@@ -1386,7 +1386,7 @@ nav.scrolled .hamburger span { background: var(--cream); }
       <div class="product-card fade-in" style="grid-column:span 1;">
         <div class="product-card-visual v5">
           <div class="f1" style="transform:scale(1.3); transform-origin:bottom center; animation-delay:0.4s;">
-            <div class="pm-tube" style="height:115px; width:50px; background:linear-gradient(145deg,#8aaa78,#5a7a4e);"></div>
+            <div class="pm-tube" style="height:115px; width:50px; background:linear-gradient(145deg,#C4B5D0,#5a7a4e);"></div>
           </div>
         </div>
         <div class="product-card-info">
@@ -1423,7 +1423,7 @@ nav.scrolled .hamburger span { background: var(--cream); }
         <div class="product-card-visual v6" style="height:220px;">
           <div style="display:flex; gap:12px; align-items:flex-end; padding-bottom:16px;">
             <div class="f3">
-              <div style="width:88px; height:112px; background:linear-gradient(145deg,#4a6a58,#2D4A3E); border-radius:10px; box-shadow:4px 8px 20px rgba(0,0,0,0.4); display:flex;align-items:center;justify-content:center; overflow:hidden; position:relative;">
+              <div style="width:88px; height:112px; background:linear-gradient(145deg,#A88888,#3D2B1F); border-radius:10px; box-shadow:4px 8px 20px rgba(0,0,0,0.4); display:flex;align-items:center;justify-content:center; overflow:hidden; position:relative;">
                 <div style="position:absolute;inset:6px;border:1px solid rgba(255,255,255,0.1);border-radius:6px;"></div>
                 <span style="font-size:9px;letter-spacing:0.1em;color:rgba(242,237,228,0.5);text-transform:uppercase;writing-mode:vertical-rl;">SOOP Sheet</span>
               </div>
@@ -1511,7 +1511,7 @@ nav.scrolled .hamburger span { background: var(--cream); }
         <div class="step-product">Forest Guard SPF50+</div>
         <div class="step-desc">The most important step, full stop. Korean SPF formulas are years ahead — Forest Guard disappears into skin with zero white cast.</div>
         <div class="step-visual">
-          <div class="pm-tube" style="height:72px; width:36px; background:linear-gradient(145deg,#8aaa78,#5a7a4e);"></div>
+          <div class="pm-tube" style="height:72px; width:36px; background:linear-gradient(145deg,#C4B5D0,#5a7a4e);"></div>
         </div>
       </div>
     </div>
@@ -1838,7 +1838,7 @@ nav.scrolled .hamburger span { background: var(--cream); }
     e.preventDefault();
     const btn = e.target.querySelector('.newsletter-submit');
     btn.textContent = '🌿 Welcome to the Forest!';
-    btn.style.background = '#7A8C6E';
+    btn.style.background = '#D4A5A5';
     btn.style.color = 'white';
     e.target.querySelector('.newsletter-input').value = '';
     setTimeout(() => {

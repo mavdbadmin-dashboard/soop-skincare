@@ -10,11 +10,11 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --green: #2D4A3E;
+    --primary: #3D2B1F;
     --cream: #F2EDE4;
-    --moss: #7A8C6E;
-    --light-moss: #A8BA9A;
-    --dark-green: #1a2e26;
+    --rose: #D4A5A5;
+    --blush: #E8C4C4;
+    --dark: #2a1f18;
     --gold: #C9A96E;
     --white: #FFFFFF;
   }
@@ -150,16 +150,16 @@
 
   /* ── Slide BGs ── */
   .bg-forest {
-    background: radial-gradient(ellipse at 30% 60%, #1a3328 0%, #0d1f19 100%);
+    background: radial-gradient(ellipse at 30% 60%, #1a3328 0%, #1a1210 100%);
   }
   .bg-cream-dark {
-    background: radial-gradient(ellipse at 70% 30%, #2a3f33 0%, #111e18 100%);
+    background: radial-gradient(ellipse at 70% 30%, #2a3f33 0%, #1a1210 100%);
   }
   .bg-moss {
-    background: radial-gradient(ellipse at 50% 50%, #3a5244 0%, #182920 100%);
+    background: radial-gradient(ellipse at 50% 50%, #5A4040 0%, #1a1210 100%);
   }
   .bg-dark {
-    background: radial-gradient(ellipse at 20% 80%, #121f1a 0%, #0a1510 100%);
+    background: radial-gradient(ellipse at 20% 80%, #121f1a 0%, #120e0c 100%);
   }
 
   /* ══════════════════════════════════════
@@ -168,7 +168,7 @@
   .product-bottle {
     position: relative;
     width: 70px; height: 140px;
-    background: linear-gradient(135deg, #3a5a4a 0%, #2D4A3E 40%, #1a3028 100%);
+    background: linear-gradient(135deg, #8B6B6B 0%, #3D2B1F 40%, #2a1f18 100%);
     border-radius: 8px 8px 12px 12px;
     box-shadow: 4px 8px 24px rgba(0,0,0,0.5), inset 2px 0 6px rgba(255,255,255,0.08);
     margin: 0 auto;
@@ -177,7 +177,7 @@
     content: '';
     position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
     width: 22px; height: 22px;
-    background: linear-gradient(to bottom, #4a7a60, #2D4A3E);
+    background: linear-gradient(to bottom, #C4A5A5, #3D2B1F);
     border-radius: 4px 4px 0 0;
   }
   .product-bottle::after {
@@ -197,7 +197,7 @@
   .product-jar {
     position: relative;
     width: 100px; height: 70px;
-    background: linear-gradient(145deg, #4a6a58 0%, #2D4A3E 50%, #1e3630 100%);
+    background: linear-gradient(145deg, #A88888 0%, #3D2B1F 50%, #2a1f18 100%);
     border-radius: 8px 8px 50% 50% / 8px 8px 20px 20px;
     box-shadow: 4px 8px 24px rgba(0,0,0,0.5), inset 2px 0 6px rgba(255,255,255,0.08);
     margin: 0 auto;
@@ -205,14 +205,14 @@
   .product-jar .jar-lid {
     position: absolute; top: -12px; left: 5px; right: 5px;
     height: 18px;
-    background: linear-gradient(to bottom, #5a7a68, #2D4A3E);
+    background: linear-gradient(to bottom, #C4A5A5, #3D2B1F);
     border-radius: 6px 6px 0 0;
   }
 
   .product-tube {
     position: relative;
     width: 50px; height: 130px;
-    background: linear-gradient(135deg, #8aaa78 0%, #7A8C6E 50%, #5a6e52 100%);
+    background: linear-gradient(135deg, #C4B5D0 0%, #D4A5A5 50%, #9A7A9A 100%);
     border-radius: 8px 8px 20px 20px;
     box-shadow: 4px 8px 20px rgba(0,0,0,0.4), inset 2px 0 6px rgba(255,255,255,0.1);
     margin: 0 auto;
@@ -221,7 +221,7 @@
     content: '';
     position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
     width: 16px; height: 14px;
-    background: linear-gradient(to bottom, #2D4A3E, #1a3028);
+    background: linear-gradient(to bottom, #3D2B1F, #2a1f18);
     border-radius: 3px 3px 0 0;
   }
   .product-tube::after {
@@ -246,14 +246,14 @@
     content: '';
     position: absolute; top: -24px; left: 50%; transform: translateX(-50%);
     width: 14px; height: 28px;
-    background: linear-gradient(to bottom, #7A8C6E, #2D4A3E);
+    background: linear-gradient(to bottom, #D4A5A5, #3D2B1F);
     border-radius: 20px 20px 0 0;
   }
 
   .product-pump {
     position: relative;
     width: 68px; height: 160px;
-    background: linear-gradient(145deg, #3a5a4a 0%, #2D4A3E 100%);
+    background: linear-gradient(145deg, #8B6B6B 0%, #3D2B1F 100%);
     border-radius: 10px 10px 14px 14px;
     box-shadow: 6px 12px 30px rgba(0,0,0,0.6), inset 3px 0 8px rgba(255,255,255,0.07);
     margin: 0 auto;
@@ -262,21 +262,21 @@
     content: '';
     position: absolute; top: -30px; left: 50%; transform: translateX(-50%);
     width: 10px; height: 34px;
-    background: linear-gradient(to bottom, #7A8C6E, #2D4A3E);
+    background: linear-gradient(to bottom, #D4A5A5, #3D2B1F);
     border-radius: 5px 5px 0 0;
   }
   .product-pump::after {
     content: '';
     position: absolute; top: -32px; left: 50%; transform: translateX(-50%) rotate(-90deg);
     width: 22px; height: 10px;
-    background: #7A8C6E;
+    background: #D4A5A5;
     border-radius: 5px;
   }
 
   .product-sachet {
     position: relative;
     width: 90px; height: 115px;
-    background: linear-gradient(145deg, #4a6a58 0%, #2D4A3E 100%);
+    background: linear-gradient(145deg, #A88888 0%, #3D2B1F 100%);
     border-radius: 10px;
     box-shadow: 4px 8px 20px rgba(0,0,0,0.5), inset 2px 0 6px rgba(255,255,255,0.07);
     display: flex; align-items: center; justify-content: center;
@@ -305,7 +305,7 @@
 
   /* ── Slide 1: Cover ── */
   #s1 {
-    background: radial-gradient(ellipse at 20% 50%, #1f3d2f 0%, #0e1e17 70%, #080f0c 100%);
+    background: radial-gradient(ellipse at 20% 50%, #2a1f18 0%, #1a1210 70%, #120e0c 100%);
     text-align: center;
   }
   #s1 .korean {
@@ -328,7 +328,7 @@
   }
 
   /* ── Slide 2: Brand Story ── */
-  #s2 { background: radial-gradient(ellipse at 80% 20%, #263d31 0%, #101a14 100%); }
+  #s2 { background: radial-gradient(ellipse at 80% 20%, #2a1f18 0%, #1a1210 100%); }
   #s2 .quote-mark {
     font-family: 'Playfair Display', serif;
     font-size: 120px; line-height: 0.5;
@@ -442,7 +442,7 @@
 
   /* ── Team / Contact ── */
   .closing-bg {
-    background: radial-gradient(ellipse at 50% 50%, #1f3d2f 0%, #0a1510 100%);
+    background: radial-gradient(ellipse at 50% 50%, #2a1f18 0%, #120e0c 100%);
   }
 
   /* ── Shimmer line ── */
@@ -737,7 +737,7 @@
           <div class="stat-label" style="margin-bottom:12px;">Color Palette</div>
           <div style="display:flex; flex-direction:column; gap:8px;">
             <div style="display:flex; align-items:center; gap:12px;">
-              <div style="width:28px;height:28px;border-radius:6px;background:#2D4A3E;"></div>
+              <div style="width:28px;height:28px;border-radius:6px;background:#3D2B1F;"></div>
               <span style="font-size:13px;color:rgba(242,237,228,0.7);">Deep Forest Green</span>
             </div>
             <div style="display:flex; align-items:center; gap:12px;">
@@ -745,7 +745,7 @@
               <span style="font-size:13px;color:rgba(242,237,228,0.7);">Birch Cream</span>
             </div>
             <div style="display:flex; align-items:center; gap:12px;">
-              <div style="width:28px;height:28px;border-radius:6px;background:#7A8C6E;"></div>
+              <div style="width:28px;height:28px;border-radius:6px;background:#D4A5A5;"></div>
               <span style="font-size:13px;color:rgba(242,237,228,0.7);">Moss Stone</span>
             </div>
             <div style="display:flex; align-items:center; gap:12px;">
@@ -866,7 +866,7 @@
       </div>
       <div style="display:flex; justify-content:center; gap:20px; margin-top:24px;">
         <div class="product-card" style="flex-direction:row; gap:14px; align-items:center; padding:14px 20px;">
-          <div class="product-tube" style="height:90px; width:42px; background:linear-gradient(135deg,#8aaa78,#5a7a4e);"></div>
+          <div class="product-tube" style="height:90px; width:42px; background:linear-gradient(135deg,#C4B5D0,#5a7a4e);"></div>
           <div class="product-name">Forest Sunscreen SPF50</div>
         </div>
         <div class="product-card" style="flex-direction:row; gap:14px; align-items:center; padding:14px 20px;">
@@ -992,7 +992,7 @@
       <div class="grid-3" style="margin-top:40px;">
         <div class="card" style="text-align:center;">
           <div style="margin:0 auto 20px; transform:scale(1.3); transform-origin:center;">
-            <div class="product-tube" style="background:linear-gradient(135deg,#8aaa78,#5a7a4e); height:100px;"></div>
+            <div class="product-tube" style="background:linear-gradient(135deg,#C4B5D0,#5a7a4e); height:100px;"></div>
           </div>
           <h3 class="card-title">Forest Guard SPF50+</h3>
           <p style="font-size:13px; color:rgba(242,237,228,0.6); line-height:1.6; margin:12px 0;">PA++++ broad-spectrum. Lightweight, no white cast. Green tea + zinc oxide.</p>
@@ -1457,7 +1457,7 @@
       <div class="bar-chart" style="margin:48px auto 0; max-width:700px;">
         <div class="bar-col">
           <div class="bar-value">$150K</div>
-          <div class="bar-fill" style="height:40px; background:linear-gradient(to top, #2D4A3E, #4a6e5a);"></div>
+          <div class="bar-fill" style="height:40px; background:linear-gradient(to top, #3D2B1F, #4a6e5a);"></div>
           <div class="bar-label">Startup</div>
           <div style="font-size:11px; color:rgba(242,237,228,0.35);">Investment</div>
         </div>
